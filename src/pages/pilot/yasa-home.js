@@ -46,7 +46,7 @@ const hrs = v => dec(v, 1) + ' ' + T(['h', 'soat', 'ч']);
 const chName = c => T(c[0]);
 
 const YASA = {
-  id: 'yasa', pilot: 1, brand: 'yasa', icon: 'sofa', company: 'Yasa Home', logo: 'YH',
+  id: 'yasa', pilot: 1, icon: 'sofa', company: 'Yasa Home', logo: 'YH',
   name: ['Furniture showroom', 'Mebel salon', 'Мебельный салон'], short: ['Furniture', 'Mebel', 'Мебель'],
   about: ['Furniture showroom · 7 sales managers · 24 staff · ERP, CRM and HR bot', 'Mebel salon · 7 ta sotuv menejeri · 24 xodim · ERP, CRM va HR bot', 'Мебельный салон · 7 менеджеров · 24 сотрудника · ERP, CRM и HR-бот'],
   pitch: ['Leads, managers, orders, delivery and staff discipline in one place — ERP, CRM and HR bot together.', 'Soʻrovlar, menejerlar, buyurtmalar, yetkazish va xodimlar intizomi — ERP, CRM va HR bot birgalikda.', 'Заявки, менеджеры, заказы, доставка и дисциплина — ERP, CRM и HR-бот вместе.'],

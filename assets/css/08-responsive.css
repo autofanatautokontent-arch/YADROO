@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width:1380px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ai-layout{grid-template-columns:220px minmax(0,1fr) 300px}
+  .sql-layout{grid-template-columns:210px minmax(0,1fr) 240px}
+}
+@media (max-width:1180px){
+  .ov-grid{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai-layout{grid-template-columns:minmax(0,1fr) 300px}
+  .ai-side{display:none}
+  .sql-layout{grid-template-columns:200px minmax(0,1fr)}
+  .sql-right{display:none}
+  .arch{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+  .arch-col:nth-child(3)::after{display:none}
+  .pl-builder{grid-template-columns:1fr}
+  .canvas{border-right:0;border-radius:0}
+  .node-cfg{border-top:1px solid var(--border);max-height:none}
+  .set-sec{grid-template-columns:1fr;gap:12px}
+  .rule-builder{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .run-sum{grid-template-columns:repeat(3,1fr)}
+  .gsearch{width:220px}
+}
+@media (max-width:900px){
+  .app,.app.collapsed{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;transform:translateX(-102%);transition:transform .26s var(--ease);box-shadow:var(--shadow-lg)}
+  .app.collapsed .sidebar{width:280px}
+  .app.collapsed .brand-word,.app.collapsed .nav-item span,.app.collapsed .plan-card,.app.collapsed .ws-meta,.app.collapsed .me-meta,.app.collapsed .sb-help span{display:revert}
+  .app.collapsed .nav-item{justify-content:flex-start;padding:0 10px}
+  .app.collapsed .sb-sec{font-size:10.5px;padding:16px 10px 6px;border:0;margin:0}
+  .app.drawer-open .sidebar{transform:none}
+  .sb-scrim{position:fixed;inset:0;background:rgba(5,8,20,.5);z-index:39;animation:fade .2s}
+  .tb-menu{display:grid}
+  .sb-collapse{display:none}
+  .topbar{padding:0 14px;gap:6px}
+  .crumb-ws .ws-name,.crumb-ws .chev,.crumb-sep.first,.crumb-sub,.crumb-sep.sub{display:none}
+  .gsearch{display:none}
+  .tb-hide-m{display:none}
+  .view{padding:20px 16px 96px}
+  .ph h1{font-size:23px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi-val{font-size:21px}
+  .g2,.g3,.g4,.g6{grid-template-columns:1fr}
+  .span2,.span3,.span4{grid-column:auto}
+  .ai-layout{grid-template-columns:1fr;height:auto;min-height:0}
+  .ai-feed{display:none}
+  .ai-layout.show-feed .ai-feed{display:flex}
+  .ai-layout.show-feed .chat{display:none}
+  .ai-mobile-tabs{display:flex;margin-bottom:12px}
+  .chat{height:calc(100vh - var(--top) - 140px);min-height:520px}
+  .chat-scroll{padding:16px}
+  .sugg{grid-template-columns:1fr}
+  .sql-layout{grid-template-columns:1fr;height:auto}
+  .sql-side{display:none}
+  .editor{min-height:240px;flex:none;height:260px}
+  .results{min-height:300px}
+  .arch{grid-template-columns:1fr 1fr;padding:8px 12px 16px}
+  .arch-col::after,.arch-flow{display:none}
+  .cat-layout,.set-layout{grid-template-columns:1fr}
+  .cat-nav,.set-nav{flex-direction:row;overflow-x:auto;position:static}
+  .cat-nav button,.set-nav button{white-space:nowrap}
+  .cat-row{grid-template-columns:1fr 90px}
+  .cat-row .cat-stat.hm{display:none}
+  .rule-builder{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .donut-wrap{flex-direction:column;align-items:stretch}
+  .run-sum{grid-template-columns:repeat(2,1fr)}
+  .viz-pick{grid-template-columns:repeat(3,1fr)}
+  .toolbar .input-ic{width:100%}
+  .theme-opts{grid-template-columns:repeat(3,1fr)}
+  .mini-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hb{grid-template-columns:90px 1fr 64px}
+  .kv{grid-template-columns:120px 1fr}
+  .modal-f{flex-wrap:wrap}
+  .tour{bottom:12px;padding:14px}
+  #toasts{left:12px;right:12px;bottom:12px;align-items:stretch}
+  .toast{min-width:0;max-width:none}
+  .ev-row{flex-direction:column;gap:6px}.ev-row .ev-k{width:auto}
+  .msg.user .bubble{max-width:88%}
+}
+@media (max-width:520px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi .spark{display:none}
+  .arch{grid-template-columns:1fr}
+  .ds-meta{grid-template-columns:1fr 1fr}
+  .src-grid,.db-grid,.ds-grid{grid-template-columns:1fr}
+  .overlay{padding:0;align-items:flex-end}
+  .modal{max-height:92vh;border-radius:18px 18px 0 0}
+  .modal-f{border-radius:0}
+}
+@media print{.sidebar,.topbar,#toasts,.tour{display:none!important}.app{display:block}}

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   YADROO DATA — Design tokens
+   ========================================================================== */
+:root{
+  /* Brand */
+  --blue:#0056FF; --navy:#0A0F1F; --violet:#8B5CF6; --orange:#FF6D29; --soft:#F1F5FF; --slate:#94A3B8;
+  /* Neutrals */
+  --n950:#050814; --n900:#111827; --n850:#172033; --n800:#202B42; --n700:#334155; --n500:#64748B; --n300:#CBD5E1; --n200:#E2E8F0; --white:#FFFFFF;
+  /* Status (metrics & operational states only) */
+  --pos:#12A150; --neg:#E5383B; --warn:var(--orange);
+  --font:"Satoshi","Inter","SF Pro Display",-apple-system,"Manrope",Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r-sm:8px; --r:10px; --r-lg:14px; --r-xl:18px;
+  --sbw:252px; --top:60px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+[data-theme="light"]{
+  --bg:#F1F5FF; --surface:#FFFFFF; --surface-2:#F7F9FF; --surface-3:#EEF2FB;
+  --border:#E2E8F0; --border-strong:#CBD5E1; --grid:#E2E8F0;
+  --text:#0A0F1F; --text-2:#334155; --muted:#64748B; --faint:#94A3B8;
+  --blue-text:#0056FF; --blue-wash:rgba(0,86,255,.08); --blue-wash-2:rgba(0,86,255,.14);
+  --violet-text:#7444E8; --violet-wash:rgba(139,92,246,.10);
+  --orange-text:#D9521A; --orange-wash:rgba(255,109,41,.12);
+  --pos-text:#0E8A43; --pos-wash:rgba(18,161,80,.10);
+  --neg-text:#C8282B; --neg-wash:rgba(229,56,59,.10);
+  --shadow-sm:0 1px 2px rgba(10,15,31,.04),0 2px 8px rgba(10,15,31,.03);
+  --shadow:0 1px 2px rgba(10,15,31,.05),0 8px 24px rgba(10,15,31,.06);
+  --shadow-lg:0 4px 12px rgba(10,15,31,.08),0 24px 64px rgba(10,15,31,.16);
+  --c1:#0056FF; --c2:#FF6D29; --c3:#8B5CF6; --c4:#5FA8FF; --cref:#94A3B8;
+  --code-bg:#F7F9FF; --hover:rgba(10,15,31,.035);
+  --sb-bg:#0A0F1F; --sb-border:#172033;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0A0F1F; --surface:#111827; --surface-2:#141C2E; --surface-3:#172033;
+  --border:#202B42; --border-strong:#334155; --grid:#1E2840;
+  --text:#F1F5FF; --text-2:#CBD5E1; --muted:#94A3B8; --faint:#64748B;
+  --blue-text:#6E9BFF; --blue-wash:rgba(47,107,255,.14); --blue-wash-2:rgba(47,107,255,.22);
+  --violet-text:#B59BFA; --violet-wash:rgba(139,92,246,.16);
+  --orange-text:#FF9563; --orange-wash:rgba(255,109,41,.14);
+  --pos-text:#3DD68C; --pos-wash:rgba(18,161,80,.16);
+  --neg-text:#FF7B7D; --neg-wash:rgba(229,56,59,.16);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.4),0 24px 64px rgba(0,0,0,.45);
+  --c1:#2F6BFF; --c2:#E0581E; --c3:#8B5CF6; --c4:#3A9AD2; --cref:#64748B;
+  --code-bg:#0D1424; --hover:rgba(241,245,255,.04);
+  --sb-bg:#050814; --sb-border:#131B2D;
+  color-scheme:dark;
+}
+

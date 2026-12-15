@@ -1,0 +1,41 @@
+/* ---------- Executive (Rahbar) mode ---------- */
+.mode-card{border:1px solid #172033;border-radius:12px;padding:9px 10px 10px;margin-bottom:2px;background:linear-gradient(180deg,rgba(0,86,255,.10),rgba(0,86,255,0))}
+.mode-card .mc-lbl{font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.08em;margin:0 2px 7px}
+.mode-seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#0D1424;border:1px solid #172033;border-radius:9px;padding:3px}
+.mode-seg button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#94A3B8;padding:7px 4px;border-radius:7px;transition:background .15s,color .15s;white-space:nowrap;min-width:0}
+.mode-seg button .ic{width:13px;height:13px;flex-shrink:0}
+.mode-seg button span{overflow:hidden;text-overflow:ellipsis}
+.mode-seg button.on{background:var(--blue);color:#fff}
+.mode-seg button:not(.on):hover{color:#F1F5FF;background:rgba(241,245,255,.06)}
+.app.collapsed .mode-card{display:none}
+.ask-card{padding:18px 20px;margin-bottom:16px;background:linear-gradient(120deg,var(--blue-wash),transparent 55%),var(--surface)}
+.ask-row{display:flex;align-items:center;gap:12px}
+.ask-orb{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--blue);color:#fff;flex-shrink:0;box-shadow:0 4px 14px rgba(0,86,255,.3)}
+.ask-orb .ic{width:19px;height:19px}
+.ask-input{flex:1;min-width:0;height:48px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:15px;padding:0 16px;outline:0;transition:border-color .15s,box-shadow .15s}
+.ask-input::placeholder{color:var(--faint)}
+.ask-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-wash)}
+.ask-row .btn{height:48px;padding:0 20px;font-size:14px}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-left:54px}
+.ask-chips button{font-size:12.5px;padding:7px 13px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);transition:border-color .15s,color .15s,background .15s}
+.ask-chips button:hover{border-color:var(--blue);color:var(--blue-text);background:var(--blue-wash)}
+.exec-kpi{padding-bottom:18px}
+.exec-kpi .kpi-val{font-size:30px;margin:6px 0 8px}
+.exec-ins .ex-ins{display:flex;gap:12px;padding:14px 20px;border-top:1px solid var(--border);cursor:pointer;transition:background .12s;align-items:flex-start}
+.exec-ins .ex-ins:hover{background:var(--hover)}
+.ex-ins .ir-ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;padding:0}
+.ex-ins .ir-ic .ic{width:15px;height:15px}
+.ex-ins b{font-weight:500;font-size:13.5px;display:block;margin-bottom:3px}
+.ex-ins small{color:var(--muted);font-size:12.5px;line-height:1.45;display:block}
+.ex-ins .ex-imp{margin-top:8px}
+.ex-foot{padding:12px 20px 14px;border-top:1px solid var(--border)}
+.tech-note{margin-bottom:18px;align-items:center}
+.tech-note>.ic{color:var(--blue-text);flex-shrink:0}
+.tech-note b{display:block;font-weight:500;color:var(--text)}
+.tech-note span{color:var(--muted);font-size:12.5px}
+.tech-note .btn{margin-left:auto;flex-shrink:0}
+@media (max-width:900px){.ask-chips{padding-left:0}.ask-row .btn span{display:none}.ask-row .btn{padding:0 15px}.tech-note{flex-wrap:wrap}}
+@media (max-width:520px){.ask-orb{display:none}.ask-card{padding:14px}.ask-input{font-size:14px;height:44px}.ask-row .btn{height:44px}.exec-kpi .kpi-val{font-size:22px}}
+html[data-mode=exec] .tech-only{display:none!important}
+html[data-mode=exec] .src-stats{grid-template-columns:1fr}
+@media (max-width:900px){#trendCard .card-h>.muted{display:none}}

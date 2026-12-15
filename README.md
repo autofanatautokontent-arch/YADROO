@@ -9,13 +9,12 @@
 
 ## MVP rejimi (Yasa Home)
 
-Ilova sukut boʻyicha **Yasa Home MVP** sifatida ochiladi:
+Ilova kirish sahifasisiz, toʻgʻridan-toʻgʻri **Yasa Home** pilot ish maydonida ochiladi. YADROO koʻp kompaniyali platforma: QSR, FMCG, Retail ish maydonlari va Mutaxassis rejimi ham ochiq.
 
-- Yasa Home brendidagi kirish sahifasi (`rahbar@yasahome.uz`, parol oldindan toʻldirilgan, "Kirish" tugmasini bosing).
-- Faqat Yasa Home ish maydoni: soha almashtirish va Mutaxassis rejimi yashirin.
+- Mutaxassis rejimida ham kompaniya, foydalanuvchi va biznes sahifalari (Bosh sahifa, Hisobotlar, AI yordamchi) tanlangan ish maydoniniki boʻlib qoladi; Mutaxassis rejimi ularning ustiga texnik vositalarni qoʻshadi.
+- AI yordamchi tayyor savollardan tashqari erkin savollarga ham ish maydoni raqamlaridan javob beradi (savdo, foyda, reja, filial yoki menejer nomi boʻyicha).
 - Yuqori panelda "Sinxronlangan · N daq oldin" holati, bosilsa maʼlumotlar yangilanadi.
 - Hisobotlarda "Excel" tugmasi sahifadagi jadvallarni haqiqiy CSV fayl qilib yuklab beradi.
-- "Chiqish" kirish sahifasiga qaytaradi.
 
 Toʻliq koʻp sohali demo (QSR, FMCG, Retail va Mutaxassis rejimi) uchun manzilga `?full=1` qoʻshing.
 

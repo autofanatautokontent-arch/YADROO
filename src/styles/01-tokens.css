@@ -8,7 +8,7 @@
   --n950:#050814; --n900:#111827; --n850:#172033; --n800:#202B42; --n700:#334155; --n500:#64748B; --n300:#CBD5E1; --n200:#E2E8F0; --white:#FFFFFF;
   /* Status (metrics & operational states only) */
   --pos:#12A150; --neg:#E5383B; --warn:var(--orange);
-  --font:"Satoshi","Inter","SF Pro Display",-apple-system,"Manrope",Arial,sans-serif;
+  --font:"Satoshi","Inter Variable","Inter","SF Pro Display",-apple-system,"Manrope",Arial,sans-serif;
   --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
   --r-sm:8px; --r:10px; --r-lg:14px; --r-xl:18px;
   --sbw:252px; --top:60px;

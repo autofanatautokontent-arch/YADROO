@@ -33,3 +33,11 @@ details summary::-webkit-details-marker{color:var(--blue-text)}
 .lang-seg{padding:2px;border-radius:9px;margin-right:2px}
 .lang-seg button{height:26px;padding:0 9px;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:7px}
 @media (max-width:900px){.lang-seg button{padding:0 7px}}
+
+/* Top bar: the page name never gets cut; the search box gives up space instead */
+@media (min-width:901px){.crumb-page{flex-shrink:0}}
+@media (min-width:901px){.crumbs{flex-shrink:0;max-width:50%}}
+.gsearch{flex:0 1 300px;width:auto;min-width:150px}
+@media (max-width:1280px){.sync-chip .sc-t{display:none}.sync-chip{padding:0 9px}}
+@media (min-width:901px){.topbar>.icon-btn,.topbar>.tb-avatar,.topbar>.seg,.topbar>.sync-chip,.topbar>[role=group]{flex-shrink:0}}
+@media (max-width:1560px){html[data-mode=pro] .sync-chip .sc-t{display:none}html[data-mode=pro] .sync-chip{padding:0 9px}}

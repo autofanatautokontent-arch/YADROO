@@ -9,6 +9,7 @@ import { T } from '../../data/industry-packs.js';
 import { P } from '../../data/retail-nova-retail.js';
 import { route } from '../../layout/shell.js';
 import { minsAgo } from './core.js';
+import { mv } from '../../core/mvp.js';
 
 /* ==========================================================================
    CONNECTIONS + 3-step wizard
@@ -50,10 +51,10 @@ function wizard() {
     const sheet = /Excel|Sheets/.test(WZ.sys);
     body = `<div class="col gap12"><div class="row" style="gap:12px">${sysTile(WZ.sys, 40)}<div><b style="font-weight:500">${esc(WZ.sys)}</b><div class="muted" style="font-size:12.5px">${sheet ? T(['Link to a sheet with plans or budgets', 'Reja yoki byudjet jadvaliga havola', 'Ссылка на таблицу с планами']) : T(['Read-only API access', 'Faqat oʻqish uchun API ruxsati', 'API-доступ только для чтения'])}</div></div></div>
       ${fieldHTML(sheet ? T(['Sheet link', 'Jadval havolasi', 'Ссылка на таблицу']) : T(['API key', 'API kalit', 'API-ключ']), `<input class="input" name="wzKey" placeholder="${sheet ? 'https://docs.google.com/…' : 'xxxx-xxxx-xxxx'}">`, { msg: T(['Enter a value or use demo data.', 'Qiymat kiriting yoki demo maʼlumotdan foydalaning.', 'Введите значение или используйте демо.']) })}
-      ${sheet ? '' : fieldHTML(T(['Account / organisation ID', 'Hisob / tashkilot ID', 'ID аккаунта / организации']), `<input class="input" name="wzOrg" placeholder="nova-demo">`)}
+      ${sheet ? '' : fieldHTML(T(['Account / organisation ID', 'Hisob / tashkilot ID', 'ID аккаунта / организации']), `<input class="input" name="wzOrg" placeholder="${mv('yasa-home', 'nova-demo')}">`)}
       <label class="row" style="gap:8px;font-size:13px"><input type="checkbox" class="chk" checked> ${T(['All', 'Barcha', 'Все']) + ' ' + T(p.unitsWord).toLowerCase()} (${p.units.length})</label>
-      <div class="note">${ic('shield')}<span>${T(['Demo: nothing is sent or stored. YADROO only reads data, it never changes your system.', 'Demo: hech narsa yuborilmaydi va saqlanmaydi. YADROO faqat oʻqiydi, tizimingizni oʻzgartirmaydi.', 'Демо: ничего не отправляется и не хранится. YADROO только читает данные.'])}</span></div></div>`;
-    foot = `<button class="btn btn-ghost" data-a="wzDemo">${ic('wand')}${T(['Fill demo data', 'Demo maʼlumot', 'Демо-данные'])}</button><div class="right"><button class="btn" data-a="wzBack">${T(['Back', 'Orqaga', 'Назад'])}</button><button class="btn btn-primary" data-a="wzNext">${T(['Check connection', 'Ulanishni tekshirish', 'Проверить'])}${ic('arrowRight')}</button></div>`;
+      <div class="note">${ic('shield')}<span>${mv(T(['Keys are encrypted. YADROO only reads data, it never changes your system.', 'Kalitlar shifrlanadi. YADROO faqat oʻqiydi, tizimingizni hech qachon oʻzgartirmaydi.', 'Ключи шифруются. YADROO только читает данные и никогда не меняет вашу систему.']), '') || T(['Demo: nothing is sent or stored. YADROO only reads data, it never changes your system.', 'Demo: hech narsa yuborilmaydi va saqlanmaydi. YADROO faqat oʻqiydi, tizimingizni oʻzgartirmaydi.', 'Демо: ничего не отправляется и не хранится. YADROO только читает данные.'])}</span></div></div>`;
+    foot = `<button class="btn btn-ghost" data-a="wzDemo">${ic('wand')}${mv(T(['Autofill', 'Avto toʻldirish', 'Автозаполнение']), T(['Fill demo data', 'Demo maʼlumot', 'Демо-данные']))}</button><div class="right"><button class="btn" data-a="wzBack">${T(['Back', 'Orqaga', 'Назад'])}</button><button class="btn btn-primary" data-a="wzNext">${T(['Check connection', 'Ulanishni tekshirish', 'Проверить'])}${ic('arrowRight')}</button></div>`;
   } else {
     const checks = [T(['Reaching the server', 'Serverga ulanish', 'Соединение с сервером']), T(['Checking access rights', 'Ruxsatlarni tekshirish', 'Проверка прав доступа']), T([`Finding ${T(p.unitsWord).toLowerCase()} and products`, `${T(p.unitsWord)} va mahsulotlarni topish`, `Поиск: ${T(p.unitsWord).toLowerCase()} и товары`]), T(['First sync', 'Birinchi yangilash', 'Первая синхронизация'])];
     body = `<div class="wz-checks" id="wzChecks">${checks.map((c, i) => `<div class="wz-ck" data-i="${i}"><span class="spinner"></span>${c}</div>`).join('')}</div><div id="wzDone"></div>`;

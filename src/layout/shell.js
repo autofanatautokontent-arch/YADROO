@@ -73,7 +73,7 @@ function renderTopbar() {
   </nav>
   <div class="tb-spacer"></div>
   <div class="gsearch" id="gsearch">${ic('search')}<input id="gsInput" type="search" placeholder="${isExec() ? T(['Search reports, units…', 'Hisobot, filial qidirish…', 'Поиск отчётов…']) : 'Search data, dashboards…'}" data-in="gsearch" autocomplete="off" aria-label="Global search"><span class="kbd">/</span><div id="gsResults" class="gs-results hide"></div></div>
-  ${isExec() ? G.curSeg() : ''}${langSeg()}
+  ${G.syncChip ? G.syncChip() : ''}${isExec() ? G.curSeg() : ''}${langSeg()}
   ${isExec() ? '' : `<button class="icon-btn" data-a="openPalette" data-tip="Command palette  ⌘K" aria-label="Command palette">${ic('command')}</button>`}
   <button class="icon-btn tb-hide-m" data-a="toggleTheme" data-tip="Toggle light / dark" aria-label="Toggle theme" id="themeBtn">${ic(S.theme === 'dark' ? 'sun' : 'moon')}</button>
   <button class="icon-btn" data-a="notifMenu" data-tip="Notifications" aria-label="Notifications" id="bellBtn">${ic('bell')}${n ? `<span class="dot">${n}</span>` : ''}</button>

@@ -8,6 +8,7 @@ import { T, dec, money, nnum, unitName } from '../../data/industry-packs.js';
 import { P, unitById } from '../../data/retail-nova-retail.js';
 import { route } from '../../layout/shell.js';
 import { TONE, X } from './core.js';
+import { mv } from '../../core/mvp.js';
 
 /* ==========================================================================
    ALERTS & TELEGRAM
@@ -18,7 +19,7 @@ function renderAlerts(v) {
     <div class="ph"><div><div class="eyebrow">${ic('bell')}${esc(p.company)} · ${T(p.short)}</div><h1>${T(['Alerts & Telegram', 'Ogohlantirishlar va Telegram', 'Уведомления и Telegram'])}</h1><p>${T(['A short report every morning and an instant message when something goes wrong.', 'Har kuni ertalab qisqa hisobot va muammo boʻlsa darhol xabar.', 'Короткий отчёт каждое утро и мгновенное сообщение при проблеме.'])}</p></div>
       <div class="ph-actions"><button class="btn btn-primary" data-a="xTgTest">${ic('send')}${T(['Send test message', 'Test xabar yuborish', 'Отправить тест'])}</button></div></div>
     <div class="xal-grid"><div class="col gap16">
-      <div class="card"><div class="card-h"><div><h3>${T(['Telegram bot', 'Telegram bot', 'Telegram-бот'])}</h3><div class="sub">YADROO Bot · ${T(['demo', 'demo', 'демо'])}</div></div><span class="badge b-pos"><span class="sd ok"></span>${T(['Connected', 'Ulangan', 'Подключён'])}</span></div>
+      <div class="card"><div class="card-h"><div><h3>${T(['Telegram bot', 'Telegram bot', 'Telegram-бот'])}</h3><div class="sub">${mv('@YasaHomeYadrooBot', 'YADROO Bot · ' + T(['demo', 'demo', 'демо']))}</div></div><span class="badge b-pos"><span class="sd ok"></span>${T(['Connected', 'Ulangan', 'Подключён'])}</span></div>
         <div class="card-b"><div class="lbl">${T(['Recipients', 'Qabul qiluvchilar', 'Получатели'])}</div><div class="row wrap" style="gap:8px" id="tgRec">${p.recipients.map(r => `<span class="chip on">${ic('user')}${T(r)}</span>`).join('')}${tg.extra.map(r => `<span class="chip on">${ic('user')}${esc(r)}</span>`).join('')}<button class="chip" data-a="xTgAdd">${ic('plus')}${T(['Add', 'Qoʻshish', 'Добавить'])}</button></div></div></div>
       <div class="card"><div class="card-h"><div><h3>${T(['Daily report', 'Kunlik hisobot', 'Ежедневный отчёт'])}</h3><div class="sub">${T(['What the owner gets every morning', 'Ega har kuni ertalab nima oladi', 'Что владелец получает каждое утро'])}</div></div></div>
         <div class="card-b col gap12"><div class="row wrap" style="gap:12px"><span class="lbl" style="margin:0">${T(['Time', 'Vaqt', 'Время'])}</span>${segHTML('xTgTime', ['08:00', '09:00', '10:00', '18:00'].map(t => [t, t]), tg.time)}<span class="lbl" style="margin:0 0 0 8px">${T(['Days', 'Kunlar', 'Дни'])}</span>${segHTML('xTgDays', [['all', T(['Every day', 'Har kuni', 'Каждый день'])], ['work', T(['Mon–Sat', 'Du–Sha', 'Пн–Сб'])]], tg.days)}</div>
@@ -46,7 +47,7 @@ A.xTgDays = el => { setSeg(el); X.tg.days = el.dataset.v; };
 A.xTgItem = el => { X.tg.items[el.dataset.k] = el.checked ? 1 : 0; tgRefresh(); };
 A.xRuleOn = el => { const r = P().rules[+el.dataset.i]; r.on = el.checked ? 1 : 0; toast(el.checked ? T(['Alert on', 'Ogohlantirish yoqildi', 'Уведомление включено']) : T(['Alert off', 'Ogohlantirish oʻchirildi', 'Уведомление выключено']), { type: 'info', sub: T(r.n) }); };
 A.xRuleVal = el => { const r = P().rules[+el.dataset.i]; r.v = +el.value; toast(T(['Saved', 'Saqlandi', 'Сохранено']), { type: 'info', sub: `${T(r.n)}: ${r.v} ${T(r.u)}` }); };
-A.xTgTest = () => { const ph = $('#tgPhone'); if (ph) { ph.classList.remove('ping'); void ph.offsetWidth; ph.classList.add('ping'); } toast(T(['Test message sent (demo)', 'Test xabar yuborildi (demo)', 'Тестовое сообщение отправлено (демо)']), { sub: T(P().recipients[0]) }); };
+A.xTgTest = () => { const ph = $('#tgPhone'); if (ph) { ph.classList.remove('ping'); void ph.offsetWidth; ph.classList.add('ping'); } toast(T(mv(['Test message sent', 'Test xabar yuborildi', 'Тестовое сообщение отправлено'], ['Test message sent (demo)', 'Test xabar yuborildi (demo)', 'Тестовое сообщение отправлено (демо)'])), { sub: T(P().recipients[0]) }); };
 A.xTgAdd = () => {
   modal({ title: T(['Add recipient', 'Qabul qiluvchi qoʻshish', 'Добавить получателя']), size: 'sm', body: `<div data-noi18n class="col gap12">${fieldHTML(T(['Name', 'Ism', 'Имя']), '<input class="input" name="tgName" placeholder="Dilnoza">', { msg: T(['Enter a name.', 'Ismni kiriting.', 'Введите имя.']) })}${fieldHTML('Telegram', '<input class="input" name="tgUser" placeholder="@username">')}</div>`, foot: `<div class="right" data-noi18n><button class="btn" data-a="closeModal">${T(['Cancel', 'Bekor qilish', 'Отмена'])}</button><button class="btn btn-primary" data-a="xTgAddOk">${T(['Add', 'Qoʻshish', 'Добавить'])}</button></div>` });
 };

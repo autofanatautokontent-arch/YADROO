@@ -39,4 +39,5 @@ import '../pages/executive/settings.js';
 import '../pages/pilot/yasa-home.js';
 import '../pages/pilot/roi-calculator.js';
 import '../features/guided-tour.js';
+import '../pages/pilot/mvp.js';
 export { boot } from './boot.js';

@@ -7,6 +7,18 @@
 - Soha paketlari: QSR, FMCG, Retail, hamda Yasa Home pilot ish maydoni.
 - Tillar: UZ / EN / RU. Valyuta: soʻm / $.
 
+## MVP rejimi (Yasa Home)
+
+Ilova sukut boʻyicha **Yasa Home MVP** sifatida ochiladi:
+
+- Yasa Home brendidagi kirish sahifasi (`rahbar@yasahome.uz`, parol oldindan toʻldirilgan, "Kirish" tugmasini bosing).
+- Faqat Yasa Home ish maydoni: soha almashtirish va Mutaxassis rejimi yashirin.
+- Yuqori panelda "Sinxronlangan · N daq oldin" holati, bosilsa maʼlumotlar yangilanadi.
+- Hisobotlarda "Excel" tugmasi sahifadagi jadvallarni haqiqiy CSV fayl qilib yuklab beradi.
+- "Chiqish" kirish sahifasiga qaytaradi.
+
+Toʻliq koʻp sohali demo (QSR, FMCG, Retail va Mutaxassis rejimi) uchun manzilga `?full=1` qoʻshing.
+
 ## Ishga tushirish
 
 Node.js 20+ kerak.

@@ -9,6 +9,7 @@ import { P } from '../../data/retail-nova-retail.js';
 import { route } from '../../layout/shell.js';
 import { xhbars } from '../executive/core.js';
 import { XP } from '../executive/settings.js';
+import { mv } from '../../core/mvp.js';
 
 /* ==========================================================================
    ROI calculator (all industries; defaults per pack)
@@ -53,7 +54,7 @@ function roiCalc() {
 A.roiIn = el => { roiState()[el.dataset.k] = el.value === '' ? '' : +el.value; roiCalc(); };
 A.roiSc = el => { setSeg(el); roiState().sc = el.dataset.v; roiCalc(); };
 A.roiReset = () => { delete ROIS[S.industry]; route(); };
-A.roiOffer = () => { const r = roiState(); toast(T(['Added to the commercial offer (demo)', 'Tijoriy taklifga qoʻshildi (demo)', 'Добавлено в КП (демо)']), { sub: esc(P().company) + ' · ' + T(['monthly sales', 'oylik savdo', 'продажи в месяц']) + ' ' + money(r.rev * 1e6) }); };
+A.roiOffer = () => { const r = roiState(); toast(T(mv(['Added to the commercial offer', 'Tijoriy taklifga qoʻshildi', 'Добавлено в КП'], ['Added to the commercial offer (demo)', 'Tijoriy taklifga qoʻshildi (demo)', 'Добавлено в КП (демо)'])), { sub: esc(P().company) + ' · ' + T(['monthly sales', 'oylik savdo', 'продажи в месяц']) + ' ' + money(r.rev * 1e6) }); };
 XP.roi = { title: ['ROI calculator', 'ROI hisob-kitobi', 'Расчёт ROI'], render: renderROI };
 
 /* ---------- icons ---------- */

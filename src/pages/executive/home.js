@@ -10,6 +10,7 @@ import { T, W, curLabel, dec, money, months, ser } from '../../data/industry-pac
 import { P, curRole, planPct, unitById } from '../../data/retail-nova-retail.js';
 import { go } from '../../layout/shell.js';
 import { SEV, TONE, axisBy, kfmt, kprev, kval, pilotStrip, progRows, roleF, sysChips, xdelta } from './core.js';
+import { mv } from '../../core/mvp.js';
 
 /* ==========================================================================
    HOME
@@ -73,7 +74,7 @@ function xInsightDrawer(i) {
     <div class="note">${ic('sparkles')}<span>${T(['YADROO checks this signal every hour and sends it to Telegram if it gets worse.', 'YADROO bu signalni har soatda tekshiradi va yomonlashsa Telegramga yuboradi.', 'YADROO проверяет этот сигнал каждый час и шлёт в Telegram, если стало хуже.'])}</span></div>
     <div class="row wrap"><button class="btn btn-primary" data-a="xAskGo" data-q="${esc(T(P().questions[0].q))}">${ic('sparkles')}${T(['Ask AI about it', 'AIʼdan soʻrash', 'Спросить ИИ'])}</button><button class="btn" data-a="xShareTg">${ic('send')}${T(['Send to Telegram', 'Telegramga yuborish', 'Отправить в Telegram'])}</button></div></div>` });
 }
-A.xShareTg = () => toast(T(['Sent to Telegram (demo)', 'Telegramga yuborildi (demo)', 'Отправлено в Telegram (демо)']), { sub: T(P().recipients[0]) });
+A.xShareTg = () => toast(T(mv(['Sent to Telegram', 'Telegramga yuborildi', 'Отправлено в Telegram'], ['Sent to Telegram (demo)', 'Telegramga yuborildi (demo)', 'Отправлено в Telegram (демо)'])), { sub: T(P().recipients[0]) });
 
 export { XH, renderExecHome, drawXTrend, planCard, rankCard, xInsightDrawer };
 

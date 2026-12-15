@@ -16,6 +16,12 @@ import { renderTopbar } from '../../layout/shell.js';
    ========================================================================== */
 const SESSION_KEY = 'yadroo.mvpSession';
 const OWNER_LOGIN = 'rahbar@yasahome.uz';
+const SS = {
+  get: k => { try { return sessionStorage.getItem(k); } catch (e) { return SS.mem[k] ?? null; } },
+  set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { SS.mem[k] = v; } },
+  del: k => { try { sessionStorage.removeItem(k); } catch (e) { delete SS.mem[k]; } },
+  mem: {}
+};
 
 if (MVP) {
   S.mode = 'exec';
@@ -49,7 +55,7 @@ if (MVP) {
   };
 
   /* ---------- Sign-in ---------- */
-  G.needLogin = () => !sessionStorage.getItem(SESSION_KEY);
+  G.needLogin = () => !SS.get(SESSION_KEY);
   G.showLogin = done => {
     const ld = $('#loader'); if (ld) ld.style.visibility = 'hidden';
     const d = document.createElement('div');
@@ -70,7 +76,7 @@ if (MVP) {
     const enter = () => {
       go.disabled = true; go.innerHTML = `<span class="ml-spin"></span>${T(['Checking…', 'Tekshirilmoqda…', 'Проверка…'])}`;
       setTimeout(() => {
-        sessionStorage.setItem(SESSION_KEY, $('[name=login]', d).value.trim() || OWNER_LOGIN);
+        SS.set(SESSION_KEY, $('[name=login]', d).value.trim() || OWNER_LOGIN);
         d.classList.add('out');
         if (ld) ld.style.visibility = '';
         setTimeout(() => d.remove(), 400);
@@ -81,7 +87,7 @@ if (MVP) {
     $('[data-tg]', d).addEventListener('click', enter);
     setTimeout(() => go.focus(), 50);
   };
-  A.signOut = () => { sessionStorage.removeItem(SESSION_KEY); location.reload(); };
+  A.signOut = () => { SS.del(SESSION_KEY); location.reload(); };
 
   /* ---------- Real export: tables on the current page → CSV (opens in Excel) ---------- */
   A.xExport = () => {
@@ -97,7 +103,7 @@ if (MVP) {
     toast(T(['Excel file downloaded', 'Excel fayl yuklab olindi', 'Excel-файл скачан']), { type: 'success', sub: name });
   };
 
-  G.mvpUser = () => sessionStorage.getItem(SESSION_KEY) || OWNER_LOGIN;
+  G.mvpUser = () => SS.get(SESSION_KEY) || OWNER_LOGIN;
   G.repaintTopbar = renderTopbar;
 }
 

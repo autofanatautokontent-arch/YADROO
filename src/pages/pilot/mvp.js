@@ -1,28 +1,19 @@
 import { G } from '../../core/registry.js';
 import { $, $$ } from '../../core/utils.js';
-import { ic, logoMark } from '../../core/icons.js';
 import { S } from '../../core/state.js';
 import { A } from '../../core/actions.js';
 import { toast } from '../../core/toasts.js';
 import { MVP } from '../../core/mvp.js';
+import { SHIFT, hasMonth, livePlan, shiftMonths } from '../../core/clock.js';
 import { T } from '../../data/industry-packs.js';
 import { IND, P } from '../../data/retail-nova-retail.js';
 import { renderTopbar } from '../../layout/shell.js';
 
 /* ==========================================================================
-   MVP mode — Yasa Home workspace
-   The app opens as Yasa Home's own account: sign-in, live sync status and only
-   the Yasa Home pilot. ?full=1 brings back the full multi-industry demo.
+   MVP mode: the app opens straight into the Yasa Home pilot workspace (other
+   industries and Expert mode stay available), with a live sync status and real
+   CSV export. ?full=1 brings back the full multi-industry demo.
    ========================================================================== */
-const SESSION_KEY = 'yadroo.mvpSession';
-const OWNER_LOGIN = 'rahbar@yasahome.uz';
-const SS = {
-  get: k => { try { return sessionStorage.getItem(k); } catch (e) { return SS.mem[k] ?? null; } },
-  set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { SS.mem[k] = v; } },
-  del: k => { try { sessionStorage.removeItem(k); } catch (e) { delete SS.mem[k]; } },
-  mem: {}
-};
-
 if (MVP) {
   if (!IND[S.industry]) S.industry = 'yasa';
 
@@ -45,41 +36,6 @@ if (MVP) {
     }, 1600);
   };
 
-  /* ---------- Sign-in ---------- */
-  G.needLogin = () => !SS.get(SESSION_KEY);
-  G.showLogin = done => {
-    const ld = $('#loader'); if (ld) ld.style.visibility = 'hidden';
-    const d = document.createElement('div');
-    d.className = 'mvp-login';
-    d.setAttribute('data-noi18n', '');
-    d.innerHTML = `<form class="ml-card" autocomplete="on">
-      <div class="ml-brand">${logoMark(40)}<div><b>YADROO</b><small>${T(['Business data platform', 'Biznes maʼlumotlari platformasi', 'Платформа бизнес-данных'])}</small></div></div>
-      <h1>${T(['Sign in', 'Tizimga kirish', 'Вход в систему'])}</h1>
-      <label class="ml-f"><span>${T(['Email or phone', 'Email yoki telefon', 'Email или телефон'])}</span><input class="input" name="login" value="${OWNER_LOGIN}" autocomplete="username" required></label>
-      <label class="ml-f"><span>${T(['Password', 'Parol', 'Пароль'])}</span><input class="input" name="pass" type="password" value="yasahome2026" autocomplete="current-password" required></label>
-      <button class="btn btn-primary ml-go" type="submit">${T(['Sign in', 'Kirish', 'Войти'])}${ic('arrowRight')}</button>
-      <button class="btn ml-tg" type="button" data-tg>${ic('send')}${T(['Sign in with Telegram', 'Telegram orqali kirish', 'Войти через Telegram'])}</button>
-      <p class="ml-note">${ic('shield')}${T(['Your business systems are connected read-only. Data is encrypted.', 'Biznes tizimlaringiz faqat oʻqish rejimida ulangan. Maʼlumotlar shifrlangan.', 'Ваши бизнес-системы подключены только на чтение. Данные зашифрованы.'])}</p>
-    </form>
-    <div class="ml-foot">YADROO · ${T(['The intelligent core of business data', 'Biznes maʼlumotlarining aqlli yadrosi', 'Интеллектуальное ядро бизнес-данных'])}</div>`;
-    document.body.appendChild(d);
-    const form = $('form', d), go = $('.ml-go', d);
-    const enter = () => {
-      go.disabled = true; go.innerHTML = `<span class="ml-spin"></span>${T(['Checking…', 'Tekshirilmoqda…', 'Проверка…'])}`;
-      setTimeout(() => {
-        SS.set(SESSION_KEY, $('[name=login]', d).value.trim() || OWNER_LOGIN);
-        d.classList.add('out');
-        if (ld) ld.style.visibility = '';
-        setTimeout(() => d.remove(), 400);
-        done();
-      }, 700);
-    };
-    form.addEventListener('submit', e => { e.preventDefault(); enter(); });
-    $('[data-tg]', d).addEventListener('click', enter);
-    setTimeout(() => go.focus(), 50);
-  };
-  A.signOut = () => { SS.del(SESSION_KEY); location.reload(); };
-
   /* ---------- Real export: tables on the current page → CSV (opens in Excel) ---------- */
   A.xExport = () => {
     const tables = $$('#view table');
@@ -94,8 +50,54 @@ if (MVP) {
     toast(T(['Excel file downloaded', 'Excel fayl yuklab olindi', 'Excel-файл скачан']), { type: 'success', sub: name });
   };
 
-  G.mvpUser = () => SS.get(SESSION_KEY) || OWNER_LOGIN;
+
   G.repaintTopbar = renderTopbar;
+}
+
+/* ---------- Screen text: live months (always) + one company (MVP) ----------
+   Months: the sample data is dated November 2026; core/clock.js moves every month
+   name forward to the real calendar and puts the plan on today's date.
+   Company: Expert-mode tools were written for a sample retail chain; in MVP mode
+   every name, domain and schema on screen is the selected company's own. */
+Object.values(IND).forEach(p => p.plan && livePlan(p.plan));
+const orgRules = () => {
+  const c = P().company, sl = c.toLowerCase().replace(/[^a-z0-9]+/g, ''), dash = c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return [[/YADROO Demo Enterprise/g, 'YADROO'], [/Nova Retail Group/g, c], [/Nova Retail(?! Group)/g, c], [/novaretail\.(uz|local)/g, sl + '.$1'],
+    [/\bnova-retail\b/g, dash], [/\bnova([-_])/g, sl + '$1'], [/\bdemo-(•+)/g, '$1'], [/Demo placeholder/g, '••••••••']];
+};
+const ORG_NEEDS = /Nova Retail|Demo Enterprise|novaretail|\bnova[-_]|demo-•|Demo placeholder/;
+const DONE = new WeakMap(); // node → text this pass produced (so a month is never moved twice)
+const fixStr = (str, rules) => {
+  let o = str;
+  if (rules && ORG_NEEDS.test(o)) for (const [re, to] of rules) o = o.replace(re, to);
+  if (SHIFT && hasMonth(o, S.lang)) o = shiftMonths(o, S.lang);
+  return o;
+};
+const fixText = (t, rules) => { if (DONE.get(t) === t.data) return; const o = fixStr(t.data, rules); if (o !== t.data) t.data = o; DONE.set(t, t.data); };
+const ATTRS = ['value', 'placeholder', 'data-v', 'data-tip', 'title', 'aria-label'];
+const fixEl = (x, rules) => {
+  const seen = DONE.get(x) || {};
+  for (const a of ATTRS) { const v = x.getAttribute(a); if (v && seen[a] !== v) { const o = fixStr(v, rules); if (o !== v) x.setAttribute(a, o); seen[a] = o; } }
+  if (x.tagName === 'INPUT' && x.value && seen.$v !== x.value) { const o = fixStr(x.value, rules); if (o !== x.value) x.value = o; seen.$v = o; }
+  DONE.set(x, seen);
+};
+const fixNode = (n, rules) => {
+  if (n.nodeType === 3) return fixText(n, rules);
+  if (n.nodeType !== 1 || n.closest('script,style')) return;
+  const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let x = n; x; x = w.nextNode()) x.nodeType === 3 ? fixText(x, rules) : fixEl(x, rules);
+};
+if (SHIFT || MVP) {
+  const run = list => {
+    const rules = MVP ? orgRules() : null;
+    for (const m of list) {
+      if (m.type === 'characterData') fixNode(m.target, rules);
+      else if (m.type === 'attributes') fixEl(m.target, rules);
+      else m.addedNodes.forEach(n => fixNode(n, rules));
+    }
+  };
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  fixNode(document.body, MVP ? orgRules() : null);
 }
 
 export { MVP };

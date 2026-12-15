@@ -11,6 +11,7 @@ import { pruneCharts } from '../core/charts.js';
 import { D } from '../data/demo-nova-retail.js';
 import { T } from '../data/industry-packs.js';
 import { P, curRole } from '../data/retail-nova-retail.js';
+import { MVP } from '../core/mvp.js';
 
 /* ==========================================================================
    Application shell — sidebar, top bar, router, menus, search, palette
@@ -32,7 +33,12 @@ const NAV_EXEC = [
 ];
 const TECH_PAGES = ['pipelines', 'lakehouse', 'sql', 'catalog', 'quality', 'governance'];
 const isExec = () => S.mode === 'exec';
-const pageTitle = (id, page) => (isExec() && G.XP[id]) ? T(G.XP[id].title) : page.title;
+/* In MVP mode the company, user and business pages stay the same in both modes;
+   Expert mode only adds the technical tools on top. */
+const BIZ_PAGES = ['overview', 'dashboards', 'ai', 'alerts'];
+const biz = () => isExec() || MVP;
+const bizPage = id => (isExec() || (MVP && BIZ_PAGES.includes(id))) && G.XP[id];
+const pageTitle = (id, page) => bizPage(id) ? T(G.XP[id].title) : page.title;
 const lbl = x => Array.isArray(x) ? T(x) : x;
 function modeSwitch() {
   return `<div class="mode-card" data-noi18n><div class="mc-lbl">${T(['View mode', 'Koʻrinish rejimi', 'Режим просмотра'])}</div><div class="mode-seg" role="tablist" aria-label="View mode">
@@ -52,28 +58,28 @@ function renderSidebar() {
   const ws = curWS();
   $('#sidebar').innerHTML = `
   <div class="sb-head"><a class="brand" href="#/overview" aria-label="YADROO Data — Overview">${logoMark(28)}<span class="brand-word" data-noi18n>YADROO<span>DATA</span></span></a></div>
-  <nav class="sb-nav">${(isExec() ? NAV_EXEC : NAV).map(g => `${g.sec ? `<div class="sb-sec">${lbl(g.sec)}</div>` : ''}${g.items.map(([id, label, icon]) => `<a class="nav-item ${S.route === id ? 'active' : ''}" href="#/${id}" data-nav="${id}" data-tip="${lbl(label)}">${ic(icon)}<span>${lbl(label)}</span>${navExtra(id)}</a>`).join('')}`).join('')}</nav>
+  <nav class="sb-nav">${(isExec() ? NAV_EXEC : NAV).map(g => `${g.sec ? `<div class="sb-sec">${lbl(g.sec)}</div>` : ''}${g.items.map(([id, label, icon]) => (bizPage(id) ? [id, G.XP[id].title, icon] : [id, label, icon])).map(([id, label, icon]) => `<a class="nav-item ${S.route === id ? 'active' : ''}" href="#/${id}" data-nav="${id}" data-tip="${lbl(label)}">${ic(icon)}<span>${lbl(label)}</span>${navExtra(id)}</a>`).join('')}`).join('')}</nav>
   <div class="sb-foot">
     ${modeSwitch()}
     ${isExec() ? '' : `<div class="plan-card"><div class="pc-top"><b>Enterprise plan</b><span>${ws.env}</span></div><div class="pc-bar"><i style="width:68%"></i></div><div class="pc-sub"><span>Compute 68% used</span><span>86/120 seats</span></div></div>`}
     ${isExec() ? '' : `<button class="sb-help" data-a="openHelp" data-tip="Help center">${ic('help')}<span>Help center</span></button>`}
-    ${isExec() ? `<button class="ws-btn" data-a="indMenu" data-tip="${T(['Change industry', 'Sohani almashtirish', 'Сменить отрасль'])}" data-noi18n><div class="ws-logo">${P().logo}</div><div class="ws-meta"><b>${esc(P().company)}</b><small>${T(P().name)}</small></div>${ic('chevsUD', 'chev')}</button>
+    ${biz() ? `<button class="ws-btn" data-a="indMenu" data-tip="${T(['Change industry', 'Sohani almashtirish', 'Сменить отрасль'])}" data-noi18n><div class="ws-logo">${P().logo}</div><div class="ws-meta"><b>${esc(P().company)}</b><small>${T(P().name)}</small></div>${ic('chevsUD', 'chev')}</button>
     <button class="me-btn" data-a="userMenu" data-tip="${esc(G.meName())}" data-noi18n><div class="avatar me">${G.meInit()}</div><div class="me-meta"><b>${esc(G.meName())}</b><small>${T(curRole().l)}</small></div>${ic('more', 'chev')}</button>` : `<button class="ws-btn" data-a="wsMenu" data-tip="Switch workspace"><div class="ws-logo">${ws.logo}</div><div class="ws-meta"><b>${esc(ws.name)}</b><small>${esc(ws.org)} · ${ws.env}</small></div>${ic('chevsUD', 'chev')}</button>
     <button class="me-btn" data-a="userMenu" data-tip="${esc(S.user.name)}"><div class="avatar me">${S.user.initials}</div><div class="me-meta"><b>${esc(S.user.name)}</b><small>${esc(S.user.role)}</small></div>${ic('more', 'chev')}</button>`}
   </div>`;
 }
 function unreadCount() { return D.notifs.filter(n => n.unread).length; }
 function renderTopbar() {
-  const ws = curWS(), n = isExec() ? G.X.unread : unreadCount();
+  const ws = curWS(), n = biz() ? G.X.unread : unreadCount();
   $('#topbar').innerHTML = `
   <button class="icon-btn" data-a="toggleSidebar" aria-label="Toggle navigation" data-tip="Toggle sidebar"><span class="tb-ic-d">${ic('panelLeft')}</span><span class="tb-ic-m">${ic('menu')}</span></button>
   <nav class="crumbs" aria-label="Breadcrumb">
-    ${isExec() ? G.indButton() : `<button class="crumb-ws" data-a="wsMenu"><span class="ws-logo">${ws.logo}</span><span class="ws-name">${esc(ws.name)}</span>${ws.id !== 'prod' ? `<span class="env-badge">${ws.env}</span>` : ''}${ic('chevDown', 'chev')}</button>`}
+    ${biz() ? G.indButton() : `<button class="crumb-ws" data-a="wsMenu"><span class="ws-logo">${ws.logo}</span><span class="ws-name">${esc(ws.name)}</span>${ws.id !== 'prod' ? `<span class="env-badge">${ws.env}</span>` : ''}${ic('chevDown', 'chev')}</button>`}
     <span class="crumb-sep first">/</span><span class="crumb-page" id="crumbPage"></span><span class="crumb-sep sub" id="crumbSep2">/</span><span class="crumb-sub" id="crumbSub"></span>
   </nav>
   <div class="tb-spacer"></div>
-  <div class="gsearch" id="gsearch">${ic('search')}<input id="gsInput" type="search" placeholder="${isExec() ? T(['Search reports, units…', 'Hisobot, filial qidirish…', 'Поиск отчётов…']) : 'Search data, dashboards…'}" data-in="gsearch" autocomplete="off" aria-label="Global search"><span class="kbd">/</span><div id="gsResults" class="gs-results hide"></div></div>
-  ${G.syncChip ? G.syncChip() : ''}${isExec() ? G.curSeg() : ''}${langSeg()}
+  <div class="gsearch" id="gsearch">${ic('search')}<input id="gsInput" type="search" placeholder="${biz() ? T(['Search reports, units…', 'Hisobot, filial qidirish…', 'Поиск отчётов…']) : 'Search data, dashboards…'}" data-in="gsearch" autocomplete="off" aria-label="Global search"><span class="kbd">/</span><div id="gsResults" class="gs-results hide"></div></div>
+  ${G.syncChip ? G.syncChip() : ''}${biz() ? G.curSeg() : ''}${langSeg()}
   ${isExec() ? '' : `<button class="icon-btn" data-a="openPalette" data-tip="Command palette  ⌘K" aria-label="Command palette">${ic('command')}</button>`}
   <button class="icon-btn tb-hide-m" data-a="toggleTheme" data-tip="Toggle light / dark" aria-label="Toggle theme" id="themeBtn">${ic(S.theme === 'dark' ? 'sun' : 'moon')}</button>
   <button class="icon-btn" data-a="notifMenu" data-tip="Notifications" aria-label="Notifications" id="bellBtn">${ic('bell')}${n ? `<span class="dot">${n}</span>` : ''}</button>
@@ -100,7 +106,7 @@ function route() {
   const id = (PAGES[id0] || (isExec() && G.XP[id0])) ? id0 : 'overview';
   S.route = id; S.params = params;
   closePop(); closeDrawer(); hideTip(); if (!S.keepModal) closeModal(true);
-  const v = $('#view'); const page = (isExec() && G.XP[id]) || PAGES[id];
+  const v = $('#view'); const page = bizPage(id) || PAGES[id];
   v.className = 'view' + (page.full ? ' full' : '');
   v.style.animation = 'none'; void v.offsetHeight; v.style.animation = '';
   v.innerHTML = '';
@@ -297,7 +303,7 @@ A.helpArticle = el => {
 A.helpful = () => { closeModal(); toast('Thanks for the feedback', { type: 'info' }); };
 A.contactSupport = () => { closeModal(); toast('Support request created', { sub: 'Ticket YD-4821 · a specialist will reply within 15 minutes', type: 'info' }); };
 
-export { PAGES, NAV, NAV_FLAT, NAV_EXEC, TECH_PAGES, isExec, pageTitle, lbl, modeSwitch, navExtra, renderSidebar, unreadCount, renderTopbar, setCrumb, route, go, applyTheme, notify, searchIndex, searchItems, groupedResults, paletteCommands, HELP_ARTICLES, helpList };
+export { biz, bizPage, PAGES, NAV, NAV_FLAT, NAV_EXEC, TECH_PAGES, isExec, pageTitle, lbl, modeSwitch, navExtra, renderSidebar, unreadCount, renderTopbar, setCrumb, route, go, applyTheme, notify, searchIndex, searchItems, groupedResults, paletteCommands, HELP_ARTICLES, helpList };
 
 // Make these available to modules that load earlier (see core/registry.js)
 Object.assign(G, { renderSidebar, renderTopbar, route, lbl });

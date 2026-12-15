@@ -9,13 +9,14 @@ import { fieldHTML, selectHTML, validate } from '../../core/table.js';
 import { langSeg } from '../../i18n/i18n.js';
 import { RATE, T, nnum } from '../../data/industry-packs.js';
 import { IND, P } from '../../data/retail-nova-retail.js';
-import { PAGES, isExec, lbl, route } from '../../layout/shell.js';
+import { PAGES, biz, isExec, lbl, route } from '../../layout/shell.js';
 import { X, curSeg, xNotifMenu, xSearch, xUserMenu, xt } from './core.js';
 import { renderExecHome } from './home.js';
 import { REPORTS, renderReport, renderReports } from './reports.js';
 import { renderXAI } from './ai-assistant.js';
 import { renderXSources } from './connections.js';
 import { renderAlerts } from './alerts-telegram.js';
+import { mv } from '../../core/mvp.js';
 
 /* ==========================================================================
    SETTINGS (executive)
@@ -29,7 +30,7 @@ function renderXSettings(v) {
     <div class="ph"><div><div class="eyebrow">${ic('settings')}${esc(p.company)}</div><h1>${T(['Settings', 'Sozlamalar', 'Настройки'])}</h1><p>${T(['Industry, currency, language, roles and users.', 'Soha, valyuta, til, rollar va foydalanuvchilar.', 'Отрасль, валюта, язык, роли и пользователи.'])}</p></div></div>
     <div class="col gap16">
     <div class="card"><div class="card-h"><div><h3>${T(['Industry', 'Soha', 'Отрасль'])}</h3><div class="sub">${T(['YADROO loads ready reports, metrics, AI questions and alerts for your industry.', 'YADROO sohangiz uchun tayyor hisobotlar, koʻrsatkichlar, AI savollar va ogohlantirishlarni yuklaydi.', 'YADROO загружает готовые отчёты, показатели, вопросы ИИ и уведомления для вашей отрасли.'])}</div></div></div>
-      <div class="card-b xind">${Object.values(IND).map(x => `<button class="xind-opt ${x.id === S.industry ? 'on' : ''}" data-a="setIndustry" data-v="${x.id}"><span class="xind-ic">${ic(x.icon)}</span><b>${T(x.name)}</b><small>${T(x.pitch)}</small><span class="muted" style="font-size:12px">${x.pilot ? T(['Pilot client', 'Pilot mijoz', 'Пилотный клиент']) : T(['Demo company', 'Demo kompaniya', 'Демо-компания'])}: ${esc(x.company)}</span>${x.id === S.industry ? `<span class="badge b-blue xind-on">${ic('check')}${T(['Selected', 'Tanlangan', 'Выбрано'])}</span>` : ''}</button>`).join('')}</div></div>
+      <div class="card-b xind">${Object.values(IND).map(x => `<button class="xind-opt ${x.id === S.industry ? 'on' : ''}" data-a="setIndustry" data-v="${x.id}"><span class="xind-ic">${ic(x.icon)}</span><b>${T(x.name)}</b><small>${T(x.pitch)}</small><span class="muted" style="font-size:12px">${x.pilot ? T(['Pilot client', 'Pilot mijoz', 'Пилотный клиент']) : T(mv(['Company', 'Kompaniya', 'Компания'], ['Demo company', 'Demo kompaniya', 'Демо-компания']))}: ${esc(x.company)}</span>${x.id === S.industry ? `<span class="badge b-blue xind-on">${ic('check')}${T(['Selected', 'Tanlangan', 'Выбрано'])}</span>` : ''}</button>`).join('')}</div></div>
     <div class="grid g2"><div class="card"><div class="card-h"><div><h3>${T(['Currency', 'Valyuta', 'Валюта'])}</h3><div class="sub">${T(['Rate', 'Kurs', 'Курс'])}: 1 USD = ${nnum(RATE)} ${T(['UZS', 'soʻm', 'сум'])} · CBU, 05.12.2026</div></div>${curSeg()}</div></div>
       <div class="card"><div class="card-h"><div><h3>${T(['Language', 'Til', 'Язык'])}</h3><div class="sub">${T(['Uzbek, Russian and English', 'Oʻzbek, rus va ingliz tillari', 'Узбекский, русский и английский'])}</div></div>${langSeg()}</div></div></div>
     <div class="card"><div class="card-h"><div><h3>${T(['Roles and permissions', 'Rollar va ruxsatlar', 'Роли и права'])}</h3><div class="sub">${T(['Each person sees only what their role allows.', 'Har kim faqat roliga ruxsat etilganini koʻradi.', 'Каждый видит только то, что разрешено его роли.'])}</div></div></div>
@@ -68,10 +69,10 @@ Object.assign(IC, {
 
 /* ---------- wrap shell actions for executive mode ---------- */
 { const nm0 = A.notifMenu, um0 = A.userMenu, gs0 = A.gsearch, ws0 = A.wsMenu;
-  A.notifMenu = el => isExec() ? xNotifMenu(el) : nm0(el);
-  A.userMenu = el => isExec() ? xUserMenu(el) : um0(el);
-  A.gsearch = el => isExec() ? xSearch(el) : gs0(el);
-  A.wsMenu = el => isExec() ? A.indMenu(el) : ws0(el); }
+  A.notifMenu = el => biz() ? xNotifMenu(el) : nm0(el);
+  A.userMenu = el => biz() ? xUserMenu(el) : um0(el);
+  A.gsearch = el => biz() ? xSearch(el) : gs0(el);
+  A.wsMenu = el => biz() ? A.indMenu(el) : ws0(el); }
 
 export { PERMS, PERM_DEF, renderXSettings, XP };
 

@@ -7,7 +7,7 @@ import { toast } from '../../core/toasts.js';
 import { closeDrawer, closeModal, closePop, pop } from '../../core/overlays.js';
 import { RATE, T, dec, money, moneyAxis, nnum, pctf, unitName } from '../../data/industry-packs.js';
 import { IND, P, curRole, planPct } from '../../data/retail-nova-retail.js';
-import { go, isExec, renderSidebar, renderTopbar, route } from '../../layout/shell.js';
+import { biz, go, isExec, renderSidebar, renderTopbar, route } from '../../layout/shell.js';
 import { mv } from '../../core/mvp.js';
 
 /* ==========================================================================
@@ -24,8 +24,8 @@ function xdelta(d, inv) {
   return `<span class="delta ${good ? 'up' : 'down'}">${ic(d >= 0 ? 'arrowUpRight' : 'arrowDownRight')}${d >= 0 ? '+' : '−'}${dec(Math.abs(d), 1)}%</span>`;
 }
 const roleF = () => curRole().f;
-const meName = () => (isExec() && P().user) ? T(P().user.name) : S.user.name;
-const meInit = () => (isExec() && P().user) ? P().user.initials : S.user.initials;
+const meName = () => (biz() && P().user) ? T(P().user.name) : S.user.name;
+const meInit = () => (biz() && P().user) ? P().user.initials : S.user.initials;
 function applyBrand() { const b = isExec() && P().brand; if (b) document.documentElement.dataset.brand = b; else delete document.documentElement.dataset.brand; }
 const sysChips = s => s ? `<span class="ins-sys">${ic('link')}${s.map(esc).join(' + ')}</span>` : '';
 const pilotStrip = p => p.pilot ? `<div class="pilot-strip"><span class="ps-l">${ic('link')}${T(['Connected systems', 'Ulangan tizimlar', 'Подключённые системы'])}</span>${p.connectors.filter(c => c[2] === 'ok').map(c => `<span class="ps-sys"><span class="sd ok"></span>${esc(c[0])}</span>`).join('')}<span class="ps-note">${ic('info')}${mv(T(['Read-only connection · updated every 15 min', 'Faqat oʻqish rejimida · har 15 daqiqada yangilanadi', 'Только чтение · обновление каждые 15 мин']), '') || T(['Sample numbers — real ones appear once the systems are connected', 'Namuna raqamlar — tizimlar ulangach haqiqiy raqamlar chiqadi', 'Примерные цифры — реальные появятся после подключения систем'])}</span></div>` : '';
@@ -52,7 +52,7 @@ const curSeg = () => `<div class="seg cur-seg" role="group" aria-label="Currency
 A.indMenu = el => {
   const opt = p => `<button class="mi ind-opt ${p.id === S.industry ? 'on' : ''}" data-a="setIndustry" data-v="${p.id}"><span class="ws-logo ${p.brand ? 'b-' + p.brand : ''}">${p.logo}</span><span style="min-width:0;flex:1"><span style="display:block;color:var(--text);font-weight:500">${p.pilot ? esc(p.company) + ' · ' + T(p.name) : T(p.name) + ' · ' + T(p.short)}${p.pilot ? ' <span class="badge b-pos pilot-b">Pilot</span>' : ''}</span><small class="muted">${p.pilot ? T(p.about) : esc(p.company) + ' — ' + T(p.about)}</small></span><span class="mi-r">${p.id === S.industry ? ic('check') : ''}</span></button>`;
   const all = Object.values(IND), pil = all.filter(p => p.pilot), dem = all.filter(p => !p.pilot);
-  pop(el, `<div data-noi18n>${pil.length ? `<div class="pop-h">${T(['Pilot clients', 'Pilot mijozlar', 'Пилотные клиенты'])}</div>${pil.map(opt).join('')}<div class="pop-sep"></div>` : ''}<div class="pop-h">${T(['Demo industries', 'Demo sohalar', 'Демо-отрасли'])}</div>${dem.map(opt).join('')}
+  pop(el, `<div data-noi18n>${pil.length ? `<div class="pop-h">${T(['Pilot clients', 'Pilot mijozlar', 'Пилотные клиенты'])}</div>${pil.map(opt).join('')}<div class="pop-sep"></div>` : ''}<div class="pop-h">${T(mv(['Other industries', 'Boshqa sohalar', 'Другие отрасли'], ['Demo industries', 'Demo sohalar', 'Демо-отрасли']))}</div>${dem.map(opt).join('')}
     <div class="pop-sep"></div><div class="pop-note">${T(['Phase 1 focus: QSR, FMCG and retail. More industries come in phase 2.', '1-bosqich fokusi: QSR, FMCG va retail. Boshqa sohalar 2-bosqichda.', 'Фокус 1-го этапа: QSR, FMCG и ритейл. Другие отрасли — на 2-м этапе.'])}</div></div>`, { width: 380 });
 };
 A.setIndustry = el => {
@@ -85,7 +85,7 @@ function xUserMenu(el) {
   <button class="mi" data-a="toggleTheme">${ic(S.theme === 'dark' ? 'sun' : 'moon')}${S.theme === 'dark' ? T(['Light mode', 'Yorugʻ rejim', 'Светлая тема']) : T(['Dark mode', 'Tungi rejim', 'Тёмная тема'])}</button>
   <button class="mi" data-a="startTour">${ic('play')}${mv(T(['Quick product tour', 'Qisqa tanishtiruv', 'Краткий обзор']), T(['Start guided demo', 'Yoʻriqnomali demoni boshlash', 'Запустить демо-тур']))}</button>
   <button class="mi" data-a="setMode" data-v="pro">${ic('terminal')}${T(['Switch to Expert mode', 'Mutaxassis rejimiga oʻtish', 'Перейти в режим эксперта'])}</button>
-  <div class="pop-sep"></div><button class="mi danger" data-a="signOut">${ic('logout')}${T(['Sign out', 'Chiqish', 'Выйти'])}</button></div>`, { width: 270, align: 'right' });
+  ${mv('', `<div class="pop-sep"></div><button class="mi danger" data-a="signOut">${ic('logout')}${T(['Sign out', 'Chiqish', 'Выйти'])}</button>`)}</div>`, { width: 270, align: 'right' });
 }
 function xSearch(el) {
   const box = $('#gsResults'), q = el.value.trim().toLowerCase(), p = P();

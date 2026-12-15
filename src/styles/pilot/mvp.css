@@ -1,0 +1,35 @@
+/* ---------- MVP mode (Yasa Home workspace) ---------- */
+html[data-mvp] .mode-card,
+html[data-mvp] [data-a=setMode][data-v=pro],
+html[data-mvp] [data-a=indMenu] .chev,
+html[data-mvp] .btn[data-a=indMenu],
+html[data-mvp] [data-a=wzDemo],
+html[data-mvp] .card:has([data-a=setIndustry]),
+html[data-mvp] .card:has([data-a=setMode]){display:none!important}
+html[data-mvp] [data-a=indMenu]{cursor:default}
+
+.sync-chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);font-size:12px;white-space:nowrap;cursor:pointer}
+.sync-chip:hover{color:var(--text);border-color:var(--border-strong)}
+.sync-chip .sd{width:7px;height:7px;border-radius:50%;background:var(--pos);box-shadow:0 0 0 3px rgba(34,160,90,.15)}
+.sync-chip.busy .sd{background:var(--orange);animation:pulse 1s infinite}
+@media (max-width:900px){.sync-chip .sc-t{display:none}.sync-chip{padding:0 9px}}
+
+.mvp-login{position:fixed;inset:0;z-index:1100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:radial-gradient(700px 360px at 85% 0%,rgba(194,128,47,.22),transparent 60%),radial-gradient(700px 380px at 0% 100%,rgba(107,115,81,.4),transparent 60%),#2E2C28;transition:opacity .4s}
+.mvp-login.out{opacity:0}
+.ml-card{width:100%;max-width:380px;background:#FAF8F4;color:#2E2C28;border-radius:18px;padding:28px 28px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ml-brand{display:flex;align-items:center;gap:12px}
+.ml-brand b{display:block;font-size:17px}
+.ml-brand small{color:#7A746A;font-size:12.5px}
+.ml-logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;letter-spacing:.04em;background:linear-gradient(135deg,#8A8B6C,#4E5438)}
+.ml-card h1{font-size:22px;font-weight:600;margin:6px 0 0}
+.ml-f{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#7A746A}
+.ml-f .input{background:#fff;color:#2E2C28;border-color:#D3CABB;height:40px}
+.ml-go,.ml-tg{height:42px;justify-content:center;width:100%}
+.ml-go{background:#4E5438;border-color:#4E5438;color:#fff}
+.ml-go .ic{width:16px;height:16px}
+.ml-tg{background:#fff;color:#229ED9;border-color:#D3CABB}
+.ml-note{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#7A746A;margin:2px 0 0;line-height:1.45}
+.ml-note .ic{width:14px;height:14px;flex-shrink:0;margin-top:1px;color:#6B7351}
+.ml-foot{color:rgba(250,248,244,.55);font-size:12px;letter-spacing:.02em}
+.ml-spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+html[data-mvp] .ind-btn .ind-chip{display:none}

@@ -1,3 +1,4 @@
+import { G } from '../core/registry.js';
 import { $, LS } from '../core/utils.js';
 import { S } from '../core/state.js';
 import { A } from '../core/actions.js';
@@ -7,6 +8,7 @@ import { T } from '../data/industry-packs.js';
 import { applyTheme, isExec, lbl, renderSidebar, renderTopbar, route } from '../layout/shell.js';
 import { applyBrand } from '../pages/executive/core.js';
 import { showWelcome } from '../features/guided-tour.js';
+import { MVP } from '../core/mvp.js';
 
 /* ==========================================================================
    Boot
@@ -29,10 +31,11 @@ export function boot() {
       const q = location.search;
       if (/demo=auto/.test(q)) A.startTour({ dataset: { auto: '1' } });
       else if (/demo=1|demo=guided/.test(q)) A.startTour();
-      else if (S.route === 'overview' && !LS.get('noWelcome', false)) showWelcome();
+      else if (S.route === 'overview' && !MVP && !LS.get('noWelcome', false)) showWelcome();
     }, 450);
   };
-  setTimeout(tick, 250);
+  const load = () => setTimeout(tick, 250);
+  if (G.needLogin && G.needLogin()) G.showLogin(load); else load();
   let wasMobile = innerWidth <= 900;
   window.addEventListener('resize', () => {
     const m = innerWidth <= 900;

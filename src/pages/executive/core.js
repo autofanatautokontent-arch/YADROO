@@ -8,6 +8,7 @@ import { closeDrawer, closeModal, closePop, pop } from '../../core/overlays.js';
 import { RATE, T, dec, money, moneyAxis, nnum, pctf, unitName } from '../../data/industry-packs.js';
 import { IND, P, curRole, planPct } from '../../data/retail-nova-retail.js';
 import { go, isExec, renderSidebar, renderTopbar, route } from '../../layout/shell.js';
+import { mv } from '../../core/mvp.js';
 
 /* ==========================================================================
    Executive (Rahbar) mode — industry packs QSR · FMCG · Retail
@@ -27,7 +28,7 @@ const meName = () => (isExec() && P().user) ? T(P().user.name) : S.user.name;
 const meInit = () => (isExec() && P().user) ? P().user.initials : S.user.initials;
 function applyBrand() { const b = isExec() && P().brand; if (b) document.documentElement.dataset.brand = b; else delete document.documentElement.dataset.brand; }
 const sysChips = s => s ? `<span class="ins-sys">${ic('link')}${s.map(esc).join(' + ')}</span>` : '';
-const pilotStrip = p => p.pilot ? `<div class="pilot-strip"><span class="ps-l">${ic('link')}${T(['Connected systems', 'Ulangan tizimlar', 'Подключённые системы'])}</span>${p.connectors.filter(c => c[2] === 'ok').map(c => `<span class="ps-sys"><span class="sd ok"></span>${esc(c[0])}</span>`).join('')}<span class="ps-note">${ic('info')}${T(['Sample numbers — real ones appear once the systems are connected', 'Namuna raqamlar — tizimlar ulangach haqiqiy raqamlar chiqadi', 'Примерные цифры — реальные появятся после подключения систем'])}</span></div>` : '';
+const pilotStrip = p => p.pilot ? `<div class="pilot-strip"><span class="ps-l">${ic('link')}${T(['Connected systems', 'Ulangan tizimlar', 'Подключённые системы'])}</span>${p.connectors.filter(c => c[2] === 'ok').map(c => `<span class="ps-sys"><span class="sd ok"></span>${esc(c[0])}</span>`).join('')}<span class="ps-note">${ic('info')}${mv(T(['Read-only connection · updated every 15 min', 'Faqat oʻqish rejimida · har 15 daqiqada yangilanadi', 'Только чтение · обновление каждые 15 мин']), '') || T(['Sample numbers — real ones appear once the systems are connected', 'Namuna raqamlar — tizimlar ulangach haqiqiy raqamlar chiqadi', 'Примерные цифры — реальные появятся после подключения систем'])}</span></div>` : '';
 const kval = k => (k.scale ? k.val * roleF() : k.val), kprev = k => (k.scale ? k.prev * roleF() : k.prev);
 const kfmt = (k, v) => k.type === 'money' ? money(v) : k.type === 'pct' ? pctf(v) : nnum(v);
 const TONE = { high: 'b-neg', med: 'b-warn', low: 'b-blue', opp: 'b-pos' };
@@ -82,7 +83,7 @@ function xUserMenu(el) {
   <button class="mi" data-a="go" data-to="settings">${ic('settings')}${T(['Settings', 'Sozlamalar', 'Настройки'])}</button>
   <button class="mi" data-a="go" data-to="alerts">${ic('bell')}${T(['Telegram alerts', 'Telegram ogohlantirishlar', 'Telegram-уведомления'])}</button>
   <button class="mi" data-a="toggleTheme">${ic(S.theme === 'dark' ? 'sun' : 'moon')}${S.theme === 'dark' ? T(['Light mode', 'Yorugʻ rejim', 'Светлая тема']) : T(['Dark mode', 'Tungi rejim', 'Тёмная тема'])}</button>
-  <button class="mi" data-a="startTour">${ic('play')}${T(['Start guided demo', 'Yoʻriqnomali demoni boshlash', 'Запустить демо-тур'])}</button>
+  <button class="mi" data-a="startTour">${ic('play')}${mv(T(['Quick product tour', 'Qisqa tanishtiruv', 'Краткий обзор']), T(['Start guided demo', 'Yoʻriqnomali demoni boshlash', 'Запустить демо-тур']))}</button>
   <button class="mi" data-a="setMode" data-v="pro">${ic('terminal')}${T(['Switch to Expert mode', 'Mutaxassis rejimiga oʻtish', 'Перейти в режим эксперта'])}</button>
   <div class="pop-sep"></div><button class="mi danger" data-a="signOut">${ic('logout')}${T(['Sign out', 'Chiqish', 'Выйти'])}</button></div>`, { width: 270, align: 'right' });
 }

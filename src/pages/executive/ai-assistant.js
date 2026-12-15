@@ -8,6 +8,7 @@ import { P } from '../../data/retail-nova-retail.js';
 import { go } from '../../layout/shell.js';
 import { confBars } from '../expert/ai-intelligence.js';
 import { TONE, X, kfmt, kprev, kval, sysChips, xdelta, xhbars, xt } from './core.js';
+import { mv } from '../../core/mvp.js';
 
 /* ==========================================================================
    AI ASSISTANT
@@ -21,7 +22,7 @@ function renderXAI(v) {
     <div class="xai-grid">
       <section class="card chat xchat"><div class="chat-scroll" id="xChat"></div>
         <div class="xcomp"><input id="xInput" class="ask-input" placeholder="${esc(T(['Ask a question about your business…', 'Biznesingiz haqida savol bering…', 'Задайте вопрос о бизнесе…']))}" autocomplete="off" aria-label="Question"><button class="btn btn-primary" data-a="xSend" aria-label="Send">${ic('send')}</button></div>
-        <div class="muted xcomp-note">${ic('lock')}${T(['Demo: answers are prepared scenarios on fictional data.', 'Demo: javoblar fiktiv maʼlumotlar asosidagi tayyor ssenariylar.', 'Демо: ответы — готовые сценарии на вымышленных данных.'])}</div></section>
+        <div class="muted xcomp-note">${ic('lock')}${mv(T(['Answers are built from ERP, CRM and HR bot data.', 'Javoblar ERP, CRM va HR bot maʼlumotlari asosida.', 'Ответы строятся на данных ERP, CRM и HR-бота.']), '') || T(['Demo: answers are prepared scenarios on fictional data.', 'Demo: javoblar fiktiv maʼlumotlar asosidagi tayyor ssenariylar.', 'Демо: ответы — готовые сценарии на вымышленных данных.'])}</div></section>
       <aside class="col gap16">
         <div class="card"><div class="card-h"><div><h3>${T(['Suggested questions', 'Tavsiya etilgan savollar', 'Рекомендуемые вопросы'])}</h3></div></div><div class="xsugg">${p.questions.map(x => `<button data-a="xAskBtn" data-q="${esc(T(x.q))}">${ic('sparkles')}${esc(T(x.q))}</button>`).join('')}</div></div>
         <div class="card exec-ins"><div class="card-h"><div><h3>${T(['Insights feed', 'Xulosalar lentasi', 'Лента выводов'])}</h3><div class="sub">${T(['Checked every hour', 'Har soatda tekshiriladi', 'Проверяется каждый час'])}</div></div></div>${p.insights.map((i, n) => `<div class="ex-ins" data-a="xOpenInsight" data-i="${n}" role="button" tabindex="0"><span class="ir-ic badge ${TONE[i.sev]}">${ic(i.icon)}</span><div style="min-width:0"><b>${T(i.title)}</b><div class="ex-tags">${sysChips(i.sys)}<span class="badge ${TONE[i.sev]} ex-imp">${T(i.impact)}</span></div></div></div>`).join('')}</div>
@@ -46,7 +47,7 @@ function matchQ(q) {
 }
 function answerHTML(x) {
   const p = P();
-  if (!x) return `<p>${T(['This question is not in the demo scenarios yet. For now I can answer these:', 'Bu savol hozircha demo ssenariylarda yoʻq. Hozir quyidagilarga javob bera olaman:', 'Этого вопроса пока нет в демо-сценариях. Сейчас я могу ответить на такие:'])}</p><div class="follow">${p.questions.map(q => `<button data-a="xAskBtn" data-q="${esc(T(q.q))}">${ic('arrowRight')}${esc(T(q.q))}</button>`).join('')}</div>`;
+  if (!x) return `<p>${mv(T(['I could not match this question to your data yet. Try one of these:', 'Bu savolni hozircha maʼlumotlaringizga bogʻlay olmadim. Quyidagilardan birini sinab koʻring:', 'Пока не удалось связать вопрос с вашими данными. Попробуйте один из этих:']), T(['This question is not in the demo scenarios yet. For now I can answer these:', 'Bu savol hozircha demo ssenariylarda yoʻq. Hozir quyidagilarga javob bera olaman:', 'Этого вопроса пока нет в демо-сценариях. Сейчас я могу ответить на такие:']))}</p><div class="follow">${p.questions.map(q => `<button data-a="xAskBtn" data-q="${esc(T(q.q))}">${ic('arrowRight')}${esc(T(q.q))}</button>`).join('')}</div>`;
   if (x.a === 'compare') {
     const rows = p.kpis.map(k => [T(k.l), kfmt(k, kval(k)), kfmt(k, kprev(k)), xdelta((kval(k) / kprev(k) - 1) * 100, k.inv)]);
     return `<h4>${T(['November vs October', 'Noyabr va oktabr', 'Ноябрь и октябрь'])}</h4><p>${T(['Here are your key numbers side by side:', 'Asosiy raqamlaringiz yonma-yon:', 'Ключевые показатели рядом:'])}</p>${xt([{ l: ['Metric', 'Koʻrsatkich', 'Показатель'] }, { l: ['November', 'Noyabr', 'Ноябрь'], r: 1 }, { l: ['October', 'Oktabr', 'Октябрь'], r: 1 }, { l: ['Change', 'Oʻzgarish', 'Изменение'], r: 1 }], rows)}${evidence(p.connectors.filter(c => c[2] === 'ok').slice(0, 2).map(c => c[0]), 97)}${follow(x)}`;

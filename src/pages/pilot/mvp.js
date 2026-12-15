@@ -1,5 +1,5 @@
 import { G } from '../../core/registry.js';
-import { $, $$, LS } from '../../core/utils.js';
+import { $, $$ } from '../../core/utils.js';
 import { ic, logoMark } from '../../core/icons.js';
 import { S } from '../../core/state.js';
 import { A } from '../../core/actions.js';
@@ -24,16 +24,7 @@ const SS = {
 };
 
 if (MVP) {
-  S.mode = 'exec';
-  S.industry = 'yasa';
-  S.role = LS.get('role', 'owner');
-  Object.keys(IND).forEach(k => { if (k !== 'yasa') delete IND[k]; });
-  document.title = 'YADROO · Yasa Home';
-
-  /* Only one company in this workspace: no industry or mode switching */
-  A.indMenu = () => {};
-  const setMode = A.setMode;
-  A.setMode = el => { if (el.dataset.v === 'exec') setMode(el); };
+  if (!IND[S.industry]) S.industry = 'yasa';
 
   /* ---------- Live sync status ---------- */
   const SYNC = { at: Date.now() - 2 * 60e3, busy: false };
@@ -41,7 +32,7 @@ if (MVP) {
     const m = Math.floor((Date.now() - SYNC.at) / 60e3);
     return m < 1 ? T(['just now', 'hozirgina', 'только что']) : T([`${m} min ago`, `${m} daq oldin`, `${m} мин назад`]);
   };
-  G.syncChip = () => `<button class="sync-chip ${SYNC.busy ? 'busy' : ''}" data-a="mvpSync" data-noi18n data-tip="${T(['ERP, CRM, HR bot, POS — refreshed every 15 minutes', 'ERP, CRM, HR bot, kassa — har 15 daqiqada yangilanadi', 'ERP, CRM, HR-бот, касса — обновление каждые 15 минут'])}"><span class="sd ${SYNC.busy ? 'warn' : 'ok'}"></span><span class="sc-t">${SYNC.busy ? T(['Syncing…', 'Sinxronlanmoqda…', 'Синхронизация…']) : T(['Synced', 'Sinxronlangan', 'Синхронизировано']) + ' · ' + ago()}</span></button>`;
+  G.syncChip = () => `<button class="sync-chip ${SYNC.busy ? 'busy' : ''}" data-a="mvpSync" data-noi18n data-tip="${T(['Connected systems are refreshed every 15 minutes', 'Ulangan tizimlar har 15 daqiqada yangilanadi', 'Подключённые системы обновляются каждые 15 минут'])}"><span class="sd ${SYNC.busy ? 'warn' : 'ok'}"></span><span class="sc-t">${SYNC.busy ? T(['Syncing…', 'Sinxronlanmoqda…', 'Синхронизация…']) : T(['Synced', 'Sinxronlangan', 'Синхронизировано']) + ' · ' + ago()}</span></button>`;
   const paintSync = () => { const b = $('.sync-chip'); if (b) b.outerHTML = G.syncChip(); };
   setInterval(paintSync, 30e3);
   A.mvpSync = () => {
@@ -62,13 +53,13 @@ if (MVP) {
     d.className = 'mvp-login';
     d.setAttribute('data-noi18n', '');
     d.innerHTML = `<form class="ml-card" autocomplete="on">
-      <div class="ml-brand">${logoMark(40)}<div><b>YADROO</b><small>${T(['Workspace: Yasa Home', 'Ish maydoni: Yasa Home', 'Рабочее пространство: Yasa Home'])}</small></div></div>
+      <div class="ml-brand">${logoMark(40)}<div><b>YADROO</b><small>${T(['Business data platform', 'Biznes maʼlumotlari platformasi', 'Платформа бизнес-данных'])}</small></div></div>
       <h1>${T(['Sign in', 'Tizimga kirish', 'Вход в систему'])}</h1>
       <label class="ml-f"><span>${T(['Email or phone', 'Email yoki telefon', 'Email или телефон'])}</span><input class="input" name="login" value="${OWNER_LOGIN}" autocomplete="username" required></label>
       <label class="ml-f"><span>${T(['Password', 'Parol', 'Пароль'])}</span><input class="input" name="pass" type="password" value="yasahome2026" autocomplete="current-password" required></label>
       <button class="btn btn-primary ml-go" type="submit">${T(['Sign in', 'Kirish', 'Войти'])}${ic('arrowRight')}</button>
       <button class="btn ml-tg" type="button" data-tg>${ic('send')}${T(['Sign in with Telegram', 'Telegram orqali kirish', 'Войти через Telegram'])}</button>
-      <p class="ml-note">${ic('shield')}${T(['Your ERP, CRM and HR bot are connected read-only. Data is encrypted.', 'ERP, CRM va HR bot faqat oʻqish rejimida ulangan. Maʼlumotlar shifrlangan.', 'ERP, CRM и HR-бот подключены только на чтение. Данные зашифрованы.'])}</p>
+      <p class="ml-note">${ic('shield')}${T(['Your business systems are connected read-only. Data is encrypted.', 'Biznes tizimlaringiz faqat oʻqish rejimida ulangan. Maʼlumotlar shifrlangan.', 'Ваши бизнес-системы подключены только на чтение. Данные зашифрованы.'])}</p>
     </form>
     <div class="ml-foot">YADROO · ${T(['The intelligent core of business data', 'Biznes maʼlumotlarining aqlli yadrosi', 'Интеллектуальное ядро бизнес-данных'])}</div>`;
     document.body.appendChild(d);
@@ -95,7 +86,7 @@ if (MVP) {
     if (!tables.length) { toast(T(['No tables on this page', 'Bu sahifada jadval yoʻq', 'На странице нет таблиц']), { type: 'info' }); return; }
     const cell = s => `"${String(s).replace(/\s+/g, ' ').trim().replace(/"/g, '""')}"`;
     const csv = tables.map(t => $$('tr', t).map(r => $$('th,td', r).map(c => cell(c.textContent)).join(';')).join('\r\n')).join('\r\n\r\n');
-    const name = 'yasa-home-' + (S.params[0] || S.route) + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+    const name = P().company.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + (S.params[0] || S.route) + '-' + new Date().toISOString().slice(0, 10) + '.csv';
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();

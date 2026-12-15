@@ -1,13 +1,4 @@
-/* ---------- MVP mode (Yasa Home workspace) ---------- */
-html[data-mvp] .mode-card,
-html[data-mvp] [data-a=setMode][data-v=pro],
-html[data-mvp] [data-a=indMenu] .chev,
-html[data-mvp] .btn[data-a=indMenu],
-html[data-mvp] [data-a=wzDemo],
-html[data-mvp] .card:has([data-a=setIndustry]),
-html[data-mvp] .card:has([data-a=setMode]){display:none!important}
-html[data-mvp] [data-a=indMenu]{cursor:default}
-
+/* ---------- MVP mode: sign-in and sync status ---------- */
 .sync-chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);font-size:12px;white-space:nowrap;cursor:pointer}
 .sync-chip:hover{color:var(--text);border-color:var(--border-strong)}
 .sync-chip .sd{width:7px;height:7px;border-radius:50%;background:var(--pos);box-shadow:0 0 0 3px rgba(34,160,90,.15)}
@@ -32,5 +23,4 @@ html[data-mvp] [data-a=indMenu]{cursor:default}
 .ml-note .ic{width:14px;height:14px;flex-shrink:0;margin-top:1px;color:#0056FF}
 .ml-foot{color:#64748B;font-size:12px;letter-spacing:.02em}
 .ml-spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
-html[data-mvp] .ind-btn .ind-chip{display:none}
 .ml-brand .brand-mark{background:#0A0F1F;border-radius:12px;padding:5px;flex-shrink:0}

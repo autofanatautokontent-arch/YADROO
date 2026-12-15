@@ -9,92 +9,9 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0F1F'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%230056FF'/%3E%3Cg fill='%23F1F5FF'%3E%3Ccircle cx='16' cy='8.6' r='1.7'/%3E%3Ccircle cx='22.4' cy='12.3' r='1.7'/%3E%3Ccircle cx='22.4' cy='19.7' r='1.7'/%3E%3Ccircle cx='16' cy='23.4' r='1.7'/%3E%3Ccircle cx='9.6' cy='19.7' r='1.7'/%3E%3Ccircle cx='9.6' cy='12.3' r='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/01-tokens.css">
-<link rel="stylesheet" href="assets/css/02-base.css">
-<link rel="stylesheet" href="assets/css/03-loader.css">
-<link rel="stylesheet" href="assets/css/04-app-shell.css">
-<link rel="stylesheet" href="assets/css/05-layout.css">
-<link rel="stylesheet" href="assets/css/06-charts.css">
-<link rel="stylesheet" href="assets/css/pages/overview.css">
-<link rel="stylesheet" href="assets/css/pages/data-sources.css">
-<link rel="stylesheet" href="assets/css/pages/pipelines.css">
-<link rel="stylesheet" href="assets/css/pages/lakehouse.css">
-<link rel="stylesheet" href="assets/css/pages/sql.css">
-<link rel="stylesheet" href="assets/css/pages/dashboards.css">
-<link rel="stylesheet" href="assets/css/pages/ai.css">
-<link rel="stylesheet" href="assets/css/pages/catalog-quality-governance-settings.css">
-<link rel="stylesheet" href="assets/css/07-overlays.css">
-<link rel="stylesheet" href="assets/css/08-responsive.css">
-<link rel="stylesheet" href="assets/css/09-additions.css">
-<link rel="stylesheet" href="assets/css/executive/rahbar-mode.css">
-<link rel="stylesheet" href="assets/css/executive/industry-packs.css">
-<link rel="stylesheet" href="assets/css/pilot/yasa-home.css">
 </head>
 <body>
-<!-- ===================== Loading screen ===================== -->
-<div id="loader" role="status" aria-live="polite">
-  <svg class="ld-mark" viewBox="0 0 32 32" aria-hidden="true">
-    <g class="ring2" fill="#334155">
-      <circle class="dot" cx="16" cy="2.6" r="1" style="animation-delay:.0s"/><circle class="dot" cx="22.7" cy="4.4" r="1" style="animation-delay:.1s"/><circle class="dot" cx="27.6" cy="9.3" r="1" style="animation-delay:.2s"/><circle class="dot" cx="29.4" cy="16" r="1" style="animation-delay:.3s"/><circle class="dot" cx="27.6" cy="22.7" r="1" style="animation-delay:.4s"/><circle class="dot" cx="22.7" cy="27.6" r="1" style="animation-delay:.5s"/><circle class="dot" cx="16" cy="29.4" r="1" style="animation-delay:.6s"/><circle class="dot" cx="9.3" cy="27.6" r="1" style="animation-delay:.7s"/><circle class="dot" cx="4.4" cy="22.7" r="1" style="animation-delay:.8s"/><circle class="dot" cx="2.6" cy="16" r="1" style="animation-delay:.9s"/><circle class="dot" cx="4.4" cy="9.3" r="1" style="animation-delay:1s"/><circle class="dot" cx="9.3" cy="4.4" r="1" style="animation-delay:1.1s"/>
-    </g>
-    <g class="ring1" fill="#F1F5FF">
-      <circle class="dot" cx="16" cy="8.6" r="1.7"/><circle class="dot" cx="22.4" cy="12.3" r="1.7" style="animation-delay:.25s"/><circle class="dot" cx="22.4" cy="19.7" r="1.7" style="animation-delay:.5s"/><circle class="dot" cx="16" cy="23.4" r="1.7" style="animation-delay:.75s"/><circle class="dot" cx="9.6" cy="19.7" r="1.7" style="animation-delay:1s"/><circle class="dot" cx="9.6" cy="12.3" r="1.7" style="animation-delay:1.25s"/>
-    </g>
-    <circle class="core" cx="16" cy="16" r="3.2" fill="#0056FF"/>
-  </svg>
-  <div class="ld-word" data-noi18n>YADROO <span>DATA</span></div>
-  <div class="ld-tag">The intelligent core of enterprise data</div>
-  <div class="ld-bar"><i id="ldBar"></i></div>
-  <div class="ld-step" id="ldStep">Initializing workspace…</div>
-</div>
-
-<!-- ===================== Application shell ===================== -->
-<div class="app" id="app">
-  <aside class="sidebar" id="sidebar" aria-label="Primary navigation"></aside>
-  <div class="main">
-    <header class="topbar" id="topbar"></header>
-    <main class="view" id="view" tabindex="-1"></main>
-  </div>
-</div>
-<div id="toasts" aria-live="polite"></div>
-<div class="tip" id="tip" role="tooltip"></div>
-<script src="assets/js/core/utils.js"></script>
-<script src="assets/js/core/icons.js"></script>
-<script src="assets/js/core/state.js"></script>
-<script src="assets/js/core/actions.js"></script>
-<script src="assets/js/core/toasts.js"></script>
-<script src="assets/js/core/overlays.js"></script>
-<script src="assets/js/core/table.js"></script>
-<script src="assets/js/i18n/i18n.js"></script>
-<script src="assets/js/i18n/uz-dictionary.js"></script>
-<script src="assets/js/core/charts.js"></script>
-<script src="assets/js/data/demo-nova-retail.js"></script>
-<script src="assets/js/data/industry-packs.js"></script>
-<script src="assets/js/data/qsr-nova-kitchen.js"></script>
-<script src="assets/js/data/fmcg-nova-foods.js"></script>
-<script src="assets/js/data/retail-nova-retail.js"></script>
-<script src="assets/js/app/shell.js"></script>
-<script src="assets/js/pages/overview.js"></script>
-<script src="assets/js/pages/data-sources.js"></script>
-<script src="assets/js/pages/pipelines.js"></script>
-<script src="assets/js/pages/lakehouse.js"></script>
-<script src="assets/js/pages/sql-workspace.js"></script>
-<script src="assets/js/pages/dashboards.js"></script>
-<script src="assets/js/pages/ai-intelligence.js"></script>
-<script src="assets/js/pages/data-catalog.js"></script>
-<script src="assets/js/pages/data-quality.js"></script>
-<script src="assets/js/pages/governance.js"></script>
-<script src="assets/js/pages/settings.js"></script>
-<script src="assets/js/executive/core.js"></script>
-<script src="assets/js/executive/home.js"></script>
-<script src="assets/js/executive/reports.js"></script>
-<script src="assets/js/executive/ai-assistant.js"></script>
-<script src="assets/js/executive/connections.js"></script>
-<script src="assets/js/executive/alerts-telegram.js"></script>
-<script src="assets/js/executive/settings.js"></script>
-<script src="assets/js/pilot/yasa-home.js"></script>
-<script src="assets/js/pilot/roi-calculator.js"></script>
-<script src="assets/js/app/guided-tour.js"></script>
-<script src="assets/js/app/boot.js"></script>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

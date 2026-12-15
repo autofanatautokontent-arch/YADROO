@@ -1,0 +1,21 @@
+/* Global styles — order matters (same as the original prototype) */
+@import "./01-tokens.css";
+@import "./02-base.css";
+@import "./03-loader.css";
+@import "./04-app-shell.css";
+@import "./05-layout.css";
+@import "./06-charts.css";
+@import "./pages/overview.css";
+@import "./pages/data-sources.css";
+@import "./pages/pipelines.css";
+@import "./pages/lakehouse.css";
+@import "./pages/sql.css";
+@import "./pages/dashboards.css";
+@import "./pages/ai.css";
+@import "./pages/catalog-quality-governance-settings.css";
+@import "./07-overlays.css";
+@import "./08-responsive.css";
+@import "./09-additions.css";
+@import "./executive/rahbar-mode.css";
+@import "./executive/industry-packs.css";
+@import "./pilot/yasa-home.css";

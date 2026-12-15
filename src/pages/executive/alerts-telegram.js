@@ -33,9 +33,9 @@ function renderAlerts(v) {
 }
 function tgMessage() {
   const p = P(), d = p.daily, tg = X.tg, it = tg.items, pl = p.plan, best = unitById(d.best), worst = unitById(d.worst);
-  const lines = [`<b>📊 ${esc(p.company)} — ${T(['daily report', 'kunlik hisobot', 'ежедневный отчёт'])}</b>`, `<span class="tg-dim">${T(['9 December', '9-dekabr', '9 декабря'])}</span>`];
+  const lines = [`<b>📊 ${esc(p.company)} — ${T(['daily report', 'kunlik hisobot', 'ежедневный отчёт'])}</b>`, `<span class="tg-dim">${T([`${pl.day} November`, `${pl.day}-noyabr`, `${pl.day} ноября`])}</span>`];
   if (it.sales) lines.push(`💰 ${T(['Sales', 'Savdo', 'Продажи'])}: <b>${money(d.sales)}</b> (${d.d >= 0 ? '+' : ''}${dec(d.d, 1)}% ${T(['vs last week', 'oʻtgan haftaga', 'к прошлой неделе'])})`, `🧾 ${p.dailyWord ? T(p.dailyWord) : p.id === 'fmcg' ? T(['Orders', 'Buyurtmalar', 'Заказы']) : T(['Checks', 'Cheklar', 'Чеки'])}: <b>${nnum(d.checks)}</b>`, ...(d.extra || []).map(e => `${e[0]} ${T(e[1])}`));
-  if (it.plan) lines.push(`🎯 ${T(['December plan', 'Dekabr rejasi', 'План декабря'])}: <b>${dec(pl.mtd / pl.total * 100, 0)}%</b> (${pl.day}/${pl.days} ${T(['days', 'kun', 'дн.'])})`);
+  if (it.plan) lines.push(`🎯 ${T(['November plan', 'Noyabr rejasi', 'План ноября'])}: <b>${dec(pl.mtd / pl.total * 100, 0)}%</b> (${pl.day}/${pl.days} ${T(['days', 'kun', 'дн.'])})`);
   if (it.rank) lines.push(`🏆 ${T(['Best', 'Eng yaxshi', 'Лучший'])}: ${esc(unitName(best))} — ${d.bestP}%`, `🔻 ${T(['Lowest', 'Eng past', 'Худший'])}: ${esc(unitName(worst))} — ${d.worstP}%`);
   if (it.alerts) lines.push(`⚠️ ${T(d.alert)}`);
   if (it.ai) lines.push(`🤖 ${T(['AI', 'AI', 'ИИ'])}: ${T(d.ai)}`);

@@ -87,7 +87,7 @@ function kpiAnswer(k, p) {
 }
 function planAnswer(p) {
   const pl = p.plan, pct = pl.mtd / pl.total * 100, fc = pl.mtd / pl.day * pl.days, fcPct = fc / pl.total * 100;
-  return `<h4>${T(['December plan', 'Dekabr rejasi', 'План на декабрь'])}</h4><p>${T(['Done', 'Bajarildi', 'Выполнено'])}: <b>${money(pl.mtd)}</b> / ${money(pl.total)} (${dec(pct, 1)}%). ${T(['At the current pace the month ends at', 'Hozirgi sur’atda oy oxirida', 'При текущем темпе месяц закончится на'])} <b>${money(fc)}</b> — ${dec(fcPct, 0)}% ${T(['of plan', 'reja', 'плана'])}.</p>`;
+  return `<h4>${T(['November plan', 'Noyabr rejasi', 'План на ноябрь'])}</h4><p>${T(['Done', 'Bajarildi', 'Выполнено'])}: <b>${money(pl.mtd)}</b> / ${money(pl.total)} (${dec(pct, 1)}%). ${T(['At the current pace the month ends at', 'Hozirgi sur’atda oy oxirida', 'При текущем темпе месяц закончится на'])} <b>${money(fc)}</b> — ${dec(fcPct, 0)}% ${T(['of plan', 'reja', 'плана'])}.</p>`;
 }
 function freeAnswer(q, generic) {
   const s = norm(q), p = P(), src = p.connectors.filter(c => c[2] === 'ok').slice(0, 2).map(c => c[0]);

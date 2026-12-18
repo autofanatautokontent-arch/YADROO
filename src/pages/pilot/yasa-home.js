@@ -46,7 +46,7 @@ const hrs = v => dec(v, 1) + ' ' + T(['h', 'soat', 'ч']);
 const chName = c => T(c[0]);
 
 const YASA = {
-  id: 'yasa', pilot: 1, icon: 'sofa', company: 'Yasa Home', logo: 'YH',
+  id: 'yasa', pilot: 1, icon: 'sofa', company: 'Yasa Home', logo: 'YH', bot: '@YasaHomeYadrooBot',
   name: ['Furniture showroom', 'Mebel salon', 'Мебельный салон'], short: ['Furniture', 'Mebel', 'Мебель'],
   about: ['Furniture showroom · 7 sales managers · 24 staff · ERP, CRM and HR bot', 'Mebel salon · 7 ta sotuv menejeri · 24 xodim · ERP, CRM va HR bot', 'Мебельный салон · 7 менеджеров · 24 сотрудника · ERP, CRM и HR-бот'],
   pitch: ['Leads, managers, orders, delivery and staff discipline in one place — ERP, CRM and HR bot together.', 'Soʻrovlar, menejerlar, buyurtmalar, yetkazish va xodimlar intizomi — ERP, CRM va HR bot birgalikda.', 'Заявки, менеджеры, заказы, доставка и дисциплина — ERP, CRM и HR-бот вместе.'],
@@ -128,7 +128,7 @@ const YASA = {
     why: [['Faster replies to leads: +1 pp conversion ≈ +6 contracts a month', 'Soʻrovlarga tez javob: konversiya +1 pp ≈ oyiga +6 ta shartnoma', 'Быстрые ответы на заявки: +1 п.п. конверсии ≈ +6 договоров в месяц'], ['Manager discipline: HR bot and CRM on one screen', 'Menejerlar intizomi: HR bot va CRM bitta ekranda', 'Дисциплина менеджеров: HR-бот и CRM на одном экране'], ['Fewer late deliveries → more repeat purchases and referrals', 'Kechikkan yetkazishlar kamayadi → qayta xarid va tavsiya koʻpayadi', 'Меньше опозданий доставки → больше повторных покупок и рекомендаций'], ['Owner and managers stop building reports by hand', 'Rahbar va menejerlar hisobotni qoʻlda tayyorlamaydi', 'Руководитель и менеджеры не собирают отчёты вручную']] }
 };
 IND.yasa = YASA;
-if (!IND[S.industry]) S.industry = 'yasa';
+if (!IND[S.industry] && S.industry !== 'dunyo') S.industry = 'yasa';
 
 /* ROI defaults for the demo industries */
 QSR.roi = { rev: 14600, margin: 68.2, grow: 2, save: 1, hours: 60, rate: 80, price: 12, why: [['Food cost control: −1 pp food cost', 'Food cost nazorati: food cost −1 pp', 'Контроль фудкоста: −1 п.п.'], ['Menu engineering: promote stars, fix weak items', 'Menyu tahlili: yulduzlarni targʻib qilish, kuchsizlarini tuzatish', 'Инженерия меню: продвигать звёзды, исправлять слабые позиции'], ['Delivery margin by aggregator', 'Agregatorlar boʻyicha yetkazish marjasi', 'Маржа доставки по агрегаторам']] };

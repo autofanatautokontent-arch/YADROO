@@ -7,7 +7,15 @@ import { S } from '../core/state.js';
    All money is stored in UZS (soʻm). Text is trilingual: [en, uz, ru].
    Demo companies are fictional.
    ========================================================================== */
-S.industry = LS.get('industry2', 'yasa');
+/* Workspace to open: ?ws=<id> or #<id> in the link (#dunyo works in the claude.ai
+   artifact viewer, which drops query strings), else the build's default (VITE_WS, used for a
+   client's own demo link), else the last one chosen, else Yasa Home. */
+const PILOT_IDS = ['yasa', 'dunyo'];
+const WS_HASH = typeof location === 'undefined' ? null : (location.hash.match(/^#([a-z]+)$/) || [])[1];
+const WS_URL = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('ws') || (PILOT_IDS.includes(WS_HASH) ? WS_HASH : null);
+const WS_FORCE = WS_URL || import.meta.env.VITE_WS || null;
+S.industry = WS_FORCE || LS.get('industry2', 'yasa');
+if (WS_FORCE) LS.set('industry2', WS_FORCE);
 S.cur = LS.get('cur', 'uzs');
 S.role = LS.get('role', 'owner');
 const RATE = 12084; // CBU official rate, 05.12.2026 (demo conversion)
@@ -52,7 +60,7 @@ const W = {
   sources: ['Sources', 'Manbalar', 'Источники'], conf: ['Confidence', 'Ishonch', 'Уверенность'], high: ['High', 'Yuqori', 'Высокая'], med: ['Medium', 'Oʻrtacha', 'Средняя']
 };
 
-export { RATE, T, dec, nnum, pctf, UNITS, scaleUnit, money, moneyAxis, curLabel, MO, months, SEAS, ser, PLACE, pn, unitName, W };
+export { PILOT_IDS, RATE, T, dec, nnum, pctf, UNITS, scaleUnit, money, moneyAxis, curLabel, MO, months, SEAS, ser, PLACE, pn, unitName, W };
 
 // Make these available to modules that load earlier (see core/registry.js)
 Object.assign(G, { T, W, dec });

@@ -37,6 +37,7 @@ import '../pages/executive/connections.js';
 import '../pages/executive/alerts-telegram.js';
 import '../pages/executive/settings.js';
 import '../pages/pilot/yasa-home.js';
+import '../pages/pilot/dunyo-family.js';
 import '../pages/pilot/roi-calculator.js';
 import '../features/guided-tour.js';
 import '../pages/pilot/mvp.js';

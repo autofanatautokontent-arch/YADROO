@@ -10,7 +10,8 @@ import { IND, P } from '../../data/retail-nova-retail.js';
 import { renderTopbar } from '../../layout/shell.js';
 
 /* ==========================================================================
-   MVP mode: the app opens straight into the Yasa Home pilot workspace (other
+   MVP mode: the app opens straight into a pilot client workspace (Yasa Home by default,
+   ?ws=dunyo for Dunyo Family) (other
    industries and Expert mode stay available), with a live sync status and real
    CSV export. ?full=1 brings back the full multi-industry demo.
    ========================================================================== */

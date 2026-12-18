@@ -1,5 +1,5 @@
 import { S } from '../core/state.js';
-import { RATE, T, pn, unitName } from './industry-packs.js';
+import { PILOT_IDS, RATE, T, pn, unitName } from './industry-packs.js';
 import { QSR } from './qsr-nova-kitchen.js';
 import { FMCG } from './fmcg-nova-foods.js';
 
@@ -72,7 +72,7 @@ const RETAIL = {
 };
 
 const IND = { qsr: QSR, fmcg: FMCG, retail: RETAIL };
-if (!IND[S.industry] && S.industry !== 'yasa') S.industry = 'retail';
+if (!IND[S.industry] && !PILOT_IDS.includes(S.industry)) S.industry = 'retail';
 const P = () => IND[S.industry];
 const curRole = () => P().roles.find(r => r.id === S.role) || P().roles[0];
 const unitById = id => P().units.find(u => u.id === id);

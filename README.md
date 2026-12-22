@@ -18,6 +18,16 @@ Ilova kirish sahifasisiz, toʻgʻridan-toʻgʻri **Yasa Home** pilot ish maydoni
 
 Toʻliq koʻp sohali demo (QSR, FMCG, Retail va Mutaxassis rejimi) uchun manzilga `?full=1` qoʻshing.
 
+## FIL: filial ochish boʻlimi
+
+Yon menyudagi **Filial ochish (FIL)** boʻlimi keyingi filialni qayerda ochish va pul qachon qaytishini koʻrsatadi.
+
+- Boʻlim **Pro** va **Enterprise** tariflarida ochiq. Free, Lite va Plus tariflarida qulf va tarifni oshirish sahifasi chiqadi. Qaysi tarifga nima ochiqligi `src/core/plan.js` dagi `FEATURES` da yozilgan.
+- Tarif Sozlamalarda almashtiriladi yoki manzilga `?plan=free|lite|plus|pro|enterprise` qoʻshiladi. Toʻlov yoʻq va ruxsat faqat brauzerda tekshiriladi: haqiqiy sotuvdan oldin server tomonda ham tekshirish shart.
+- Manzillar: `#/fil`, `#/fil/expansion`, `#/fil/location-evaluation/<id>`, `#/fil/financial-simulator/<id>`, `#/fil/ai-advisor`.
+- Maʼlumot toʻqima (Demo Retail Group, Buxoro sxemasi). METER, GEOMOTIVE va boshqa tashqi manbalar ulanmagan. Odam oqimi bahoga kirmaydi.
+- Hisob formulalari `src/pages/fil/model.js` da, ularning testi: `npm test`.
+
 ## Ishga tushirish
 
 Node.js 20+ kerak.
@@ -45,6 +55,7 @@ src/
   layout/shell.js       sidebar, topbar, router
   pages/expert/         Mutaxassis rejimi sahifalari
   pages/executive/      Rahbar rejimi sahifalari
+  pages/fil/            FIL: filial ochish boʻlimi
   pages/pilot/          Yasa Home pilot va ROI kalkulyator
   features/             guided tour
   styles/               CSS (index.css hammasini tartib bilan ulaydi)

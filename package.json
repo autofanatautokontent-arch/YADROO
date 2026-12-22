@@ -5,6 +5,7 @@
   "description": "YADROO Data — Enterprise Data & AI Intelligence Platform (interactive prototype)",
   "type": "module",
   "scripts": {
+    "test": "node --test",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

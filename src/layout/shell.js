@@ -12,6 +12,7 @@ import { D } from '../data/demo-nova-retail.js';
 import { T } from '../data/industry-packs.js';
 import { P, curRole } from '../data/retail-nova-retail.js';
 import { MVP } from '../core/mvp.js';
+import { curPlan, hasFeature } from '../core/plan.js';
 
 /* ==========================================================================
    Application shell — sidebar, top bar, router, menus, search, palette
@@ -22,6 +23,7 @@ const NAV = [
   { sec: 'Data', items: [['sources', 'Data Sources', 'plug'], ['pipelines', 'Pipelines', 'workflow'], ['lakehouse', 'Lakehouse', 'layers']] },
   { sec: 'Analytics', items: [['sql', 'SQL Workspace', 'terminal'], ['dashboards', 'Dashboards', 'chart']] },
   { sec: 'Intelligence', items: [['ai', 'AI Intelligence', 'sparkles']] },
+  { sec: ['Expansion', 'Kengayish', 'Расширение'], items: [['fil', 'FIL', 'mapPin']] },
   { sec: 'Trust', items: [['catalog', 'Data Catalog', 'book'], ['quality', 'Data Quality', 'badge'], ['governance', 'Governance', 'shieldLock']] },
   { sec: 'Workspace', items: [['alerts', 'Alerts & Telegram', 'bell'], ['settings', 'Settings', 'settings']] }
 ];
@@ -29,13 +31,14 @@ const NAV_FLAT = NAV.flatMap(g => g.items);
 /* Rahbar (executive) mode: 5 plain-language sections; technical modules stay reachable in Mutaxassis mode */
 const NAV_EXEC = [
   { sec: null, items: [['overview', ['Home', 'Bosh sahifa', 'Главная'], 'overview'], ['dashboards', ['Reports', 'Hisobotlar', 'Отчёты'], 'chart'], ['ai', ['AI Assistant', 'AI yordamchi', 'ИИ-ассистент'], 'sparkles'], ['sources', ['Connections', 'Ulanishlar', 'Подключения'], 'plug'], ['alerts', ['Telegram alerts', 'Telegram ogohlantirish', 'Telegram-уведомления'], 'bell']] },
+  { sec: ['Expansion', 'Kengayish', 'Расширение'], items: [['fil', ['Branch expansion (FIL)', 'Filial ochish (FIL)', 'Открытие филиала (FIL)'], 'mapPin']] },
   { sec: ['Workspace', 'Ish maydoni', 'Рабочее пространство'], items: [['roi', ['ROI calculator', 'ROI hisob-kitobi', 'Расчёт ROI'], 'calculator'], ['settings', ['Settings', 'Sozlamalar', 'Настройки'], 'settings']] }
 ];
 const TECH_PAGES = ['pipelines', 'lakehouse', 'sql', 'catalog', 'quality', 'governance'];
 const isExec = () => S.mode === 'exec';
 /* In MVP mode the company, user and business pages stay the same in both modes;
    Expert mode only adds the technical tools on top. */
-const BIZ_PAGES = ['overview', 'dashboards', 'ai', 'alerts'];
+const BIZ_PAGES = ['overview', 'dashboards', 'ai', 'alerts', 'fil'];
 const biz = () => isExec() || MVP;
 const bizPage = id => (isExec() || (MVP && BIZ_PAGES.includes(id))) && G.XP[id];
 const pageTitle = (id, page) => bizPage(id) ? T(G.XP[id].title) : page.title;
@@ -47,6 +50,7 @@ function modeSwitch() {
 }
 
 function navExtra(id) {
+  if (id === 'fil') return hasFeature('fil') ? '' : `<em class="nav-lock" data-tip="${T(['Opens on the Pro plan', 'Pro tarifida ochiladi', 'Открывается на тарифе Pro'])}">${ic('lock')}</em>`;
   if (isExec()) return id === 'ai' ? '<span class="nav-badge">AI</span>' : '';
   if (id === 'sources') return `<span class="nav-count">${D.sourceCatalog.filter(s => s.status !== 'off').length}</span>`;
   if (id === 'pipelines' && D.pipelines.some(p => p.status === 'failed')) return '<span class="nav-dot" title="1 failed pipeline"></span>';
@@ -61,7 +65,7 @@ function renderSidebar() {
   <nav class="sb-nav">${(isExec() ? NAV_EXEC : NAV).map(g => `${g.sec ? `<div class="sb-sec">${lbl(g.sec)}</div>` : ''}${g.items.map(([id, label, icon]) => (bizPage(id) ? [id, G.XP[id].title, icon] : [id, label, icon])).map(([id, label, icon]) => `<a class="nav-item ${S.route === id ? 'active' : ''}" href="#/${id}" data-nav="${id}" data-tip="${lbl(label)}">${ic(icon)}<span>${lbl(label)}</span>${navExtra(id)}</a>`).join('')}`).join('')}</nav>
   <div class="sb-foot">
     ${modeSwitch()}
-    ${isExec() ? '' : `<div class="plan-card"><div class="pc-top"><b>Enterprise plan</b><span>${ws.env}</span></div><div class="pc-bar"><i style="width:68%"></i></div><div class="pc-sub"><span>Compute 68% used</span><span>86/120 seats</span></div></div>`}
+    ${isExec() ? '' : `<div class="plan-card"><div class="pc-top"><b data-noi18n>${T(['Plan', 'Tarif', 'Тариф'])}: ${curPlan().name}</b><span>${ws.env}</span></div><div class="pc-bar"><i style="width:68%"></i></div><div class="pc-sub"><span>Compute 68% used</span><span>86/120 seats</span></div></div>`}
     ${isExec() ? '' : `<button class="sb-help" data-a="openHelp" data-tip="Help center">${ic('help')}<span>Help center</span></button>`}
     ${biz() ? `<button class="ws-btn" data-a="indMenu" data-tip="${T(['Change industry', 'Sohani almashtirish', 'Сменить отрасль'])}" data-noi18n><div class="ws-logo">${P().logo}</div><div class="ws-meta"><b>${esc(P().company)}</b><small>${T(P().name)}</small></div>${ic('chevsUD', 'chev')}</button>
     <button class="me-btn" data-a="userMenu" data-tip="${esc(G.meName())}" data-noi18n><div class="avatar me">${G.meInit()}</div><div class="me-meta"><b>${esc(G.meName())}</b><small>${T(curRole().l)}</small></div>${ic('more', 'chev')}</button>` : `<button class="ws-btn" data-a="wsMenu" data-tip="Switch workspace"><div class="ws-logo">${ws.logo}</div><div class="ws-meta"><b>${esc(ws.name)}</b><small>${esc(ws.org)} · ${ws.env}</small></div>${ic('chevsUD', 'chev')}</button>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YADROO sayti</title>
+<meta name="claude:search" content="YADROO landing sahifasi: biznes egasi uchun 1C, BILLZ, Excel va boshqa tizimlarni bitta panelga ulaydigan AI analitika platformasi. Mahsulot, ishlash bosqichlari, integratsiyalar, narxlar, savollar va ariza formasi bor. To'q ko'k bosh qism, jonli boshqaruv paneli maketi, UZ/RU/EN tillari. SaaS sayt, landing page, BI xizmati.">
+<meta name="description" content="YADROO — barcha biznes tizimlaringizni bitta ekranga ulaydigan AI analitika platformasi. 1C, BILLZ, Excel, Google Sheets. Faqat o'qish rejimi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--blue:#0056FF;--navy:#0A0F1F;--navy2:#111827;--orange:#FF6D29;--violet:#8B5CF6;--green:#16A34A;
+--bg:light-dark(#FFFFFF,#0B1120);--alt:light-dark(#F1F5FF,#0F172A);--card:light-dark(#FFFFFF,#111A2E);
+--ink:light-dark(#0A0F1F,#F1F5FF);--ink2:light-dark(#334155,#CBD5E1);--mute:light-dark(#64748B,#94A3B8);
+--line:light-dark(#E2E8F0,#1E293B);--btext:light-dark(#0056FF,#6E9BFF);--bwash:light-dark(rgba(0,86,255,.08),rgba(47,107,255,.16))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:640px;margin-top:16px}
+.hd{margin-bottom:clamp(32px,4vw,52px)}
+.alt{background:var(--alt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6E9BFF;outline-offset:2px}
+.bp{background:var(--blue);color:#fff;box-shadow:0 8px 24px rgba(0,86,255,.35)}
+.bp:hover{background:#1F6BFF}
+.bg{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.18)}
+.bo{background:transparent;color:var(--ink);border-color:var(--line)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,15,31,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.07);color:#fff}
+.nav{display:flex;align-items:center;gap:20px;height:68px;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em;font-size:15px}
+.brand small{font-weight:500;color:#94A3B8;letter-spacing:.2em;font-size:11px}
+.links{display:flex;gap:4px;margin-inline:auto}
+.links a{padding:8px 12px;border-radius:8px;font-size:15px;color:#CBD5E1}
+.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.lang{display:flex;background:rgba(255,255,255,.06);border-radius:10px;padding:3px}
+.lang button{background:none;border:0;color:#94A3B8;font:600 13px Inter,sans-serif;padding:0 10px;height:32px;border-radius:7px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.nav .bp{min-height:40px;padding:0 16px;font-size:15px;box-shadow:none}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;border-radius:10px;cursor:pointer}
+@media(max-width:1020px){.links{display:none}.lang{margin-left:auto}.burger{display:inline-grid;place-items:center}
+.top.open .links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--navy);padding:8px max(5vw,16px) 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.top.open .links a{padding:12px}}
+@media(max-width:560px){.nav .bp{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(1100px 560px at 78% 8%,rgba(0,86,255,.42),transparent 62%),radial-gradient(700px 420px at 0% 100%,rgba(139,92,246,.18),transparent 60%),var(--navy);color:#F1F5FF;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(48px,6vw,88px);overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(148,163,184,.16) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hg{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,4vw,56px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14px;color:#CBD5E1}
+.pill b{background:var(--blue);color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800;margin-top:22px;letter-spacing:-.035em;line-height:1.02;color:#fff}
+.hero .lead{color:#CBD5E1}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px;border-top:1px solid rgba(255,255,255,.1);padding-top:24px}
+.stats b{display:block;font-size:clamp(18px,1.7vw,24px);font-weight:800;color:#fff;letter-spacing:-.02em}
+.stats span{font-size:13.5px;color:#94A3B8;line-height:1.35;display:block}
+@media(max-width:960px){.hg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* app mock */
+.app{background:#0F1729;border:1px solid rgba(255,255,255,.1);border-radius:18px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7),0 0 0 1px rgba(0,86,255,.15);overflow:hidden;font-size:13px;color:#CBD5E1}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#0B1222;border-bottom:1px solid rgba(255,255,255,.06)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#334155;display:block}
+.bar .u{margin-left:10px;flex:1;background:rgba(255,255,255,.05);border-radius:7px;padding:3px 10px;color:#64748B;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ro{font-size:11.5px;color:#4ADE80;background:rgba(74,222,128,.1);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.aw{display:grid;grid-template-columns:172px minmax(0,1fr)}
+.side{background:#0B1222;border-right:1px solid rgba(255,255,255,.06);padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.side span{padding:7px 10px;border-radius:8px;color:#94A3B8;display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden}
+.side span.on{background:rgba(0,86,255,.18);color:#fff}
+.side svg.i{width:15px;height:15px}
+.main{padding:14px;display:grid;gap:12px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mh b{color:#fff;font-size:15px}
+.mh small{color:#64748B;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.k{background:#131D33;border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:10px 11px}
+.k small{color:#94A3B8;font-size:11.5px;display:block}
+.k b{color:#fff;font-size:18px;font-weight:700;display:block;letter-spacing:-.01em;margin:2px 0}
+.up{color:#4ADE80;font-size:11.5px}.dn{color:#FB7185;font-size:11.5px}
+.ch{background:#131D33;border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:10px 11px 4px}
+.ch svg{display:block;width:100%;height:120px}
+.ai{background:linear-gradient(180deg,rgba(0,86,255,.14),rgba(0,86,255,.05));border:1px solid rgba(0,86,255,.35);border-radius:11px;padding:11px;display:grid;gap:8px}
+.q{justify-self:end;background:var(--blue);color:#fff;border-radius:12px 12px 3px 12px;padding:7px 11px;max-width:88%;min-height:32px}
+.a{background:#0B1222;border-radius:12px 12px 12px 3px;padding:8px 11px;color:#E2E8F0;max-width:96%;min-height:52px;line-height:1.5}
+.a b{color:#fff}
+.cur:after{content:"";display:inline-block;width:7px;height:14px;background:#6E9BFF;margin-left:2px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.note{font-size:12.5px;color:#64748B;margin-top:10px;text-align:right}
+@media(max-width:620px){.aw{grid-template-columns:minmax(0,1fr)}.side{display:none}.kpis .k:nth-child(3){display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* problem */
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);align-items:center;gap:8px}
+.srcs{display:grid;gap:8px}
+.src{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px}
+.src em{font-style:normal;font-weight:400;color:var(--mute);font-size:13px;margin-left:auto}
+.dot{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;flex:none}
+.core{display:grid;place-items:center}
+.core svg{width:88px;height:88px}
+.out{background:var(--navy);color:#fff;border-radius:16px;padding:18px;display:grid;gap:10px}
+.out b{font-size:17px}
+.out p{color:#CBD5E1;font-size:14.5px;line-height:1.5}
+.out .r{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08);padding-top:9px;font-size:14px;color:#CBD5E1}
+.out .r span:last-child{color:#fff;font-weight:600}
+.pains{display:grid;gap:14px;margin-top:28px}
+.pains div{display:flex;gap:12px;align-items:flex-start;color:var(--ink2)}
+.pains svg{color:var(--orange);margin-top:3px}
+@media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}.core{transform:rotate(90deg);height:70px}}
+
+/* features */
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.f .ico{width:46px;height:46px;border-radius:12px;background:var(--bwash);color:var(--btext);display:grid;place-items:center;margin-bottom:6px}
+.f p{color:var(--ink2);font-size:15.5px}
+.f.big{grid-column:span 2;background:var(--navy);color:#fff;border-color:transparent;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.f.big p{color:#CBD5E1}
+.f.big .ico{background:rgba(0,86,255,.25);color:#9BB9FF}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(255,109,41,.14);color:var(--orange);width:max-content}
+.chat{display:grid;gap:8px;font-size:14px}
+.chat .q,.chat .a{min-height:0}
+@media(max-width:960px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.f.big{grid-column:span 2}}
+@media(max-width:620px){.fg{grid-template-columns:minmax(0,1fr)}.f.big{grid-column:auto;grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.st{position:relative;padding:26px 22px 24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.st .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700;margin-bottom:18px}
+.st small{display:block;color:var(--btext);font-weight:600;font-size:13.5px;margin-bottom:4px}
+.st p{color:var(--ink2);font-size:15px;margin-top:8px}
+.st.fut .n{background:var(--card);color:var(--btext);border:2px dashed var(--btext)}
+.st:not(:last-child):after{content:"";position:absolute;top:46px;right:-17px;width:18px;height:2px;background:var(--line)}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.st:after{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* integrations */
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.it{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.it b{display:block;font-size:15.5px}
+.it span{font-size:13px;color:var(--mute)}
+.it .dot{width:40px;height:40px;border-radius:11px;font-size:14px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.lg{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 22px;font-size:14px;color:var(--ink2)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.s0{background:var(--green)}.s1{background:#F59E0B}.s2{background:#94A3B8}
+.it .st8{margin-left:auto;width:10px;height:10px;border-radius:50%;flex:none}
+.ireq{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;background:var(--bwash);border-radius:16px;padding:18px 22px}
+.ireq p{color:var(--ink2);max-width:640px}
+
+/* industries */
+.ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.in2{border-radius:18px;padding:24px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.in2.on{background:var(--blue);color:#fff;border-color:transparent}
+.in2.on p{color:#DCE6FF}
+.in2 p{color:var(--ink2);font-size:15px}
+.in2 ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:inherit;opacity:.9}
+@media(max-width:960px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ind{grid-template-columns:minmax(0,1fr)}}
+
+/* compare */
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:14px;color:var(--mute);font-weight:600}
+th.y,td.y{background:var(--bwash);color:var(--ink);font-weight:600}
+th.y{color:var(--btext)}
+td:first-child{color:var(--ink2);font-weight:500}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 14px;padding-inline-start:calc(9em + 14px);text-align:start;background:none}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);font-weight:500}.stack td:first-child{padding-inline-start:14px;font-weight:700;color:var(--ink)}.stack td:first-child::before{display:none}.stack td.y{color:var(--btext)}}
+
+/* security */
+.sec{background:var(--navy);color:#fff}
+.sg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.sec .lead{color:#CBD5E1}
+.sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sl div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px}
+.sl svg{color:#6E9BFF;margin-bottom:10px;width:24px;height:24px}
+.sl p{color:#94A3B8;font-size:14.5px;margin-top:6px}
+@media(max-width:900px){.sg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.sl{grid-template-columns:minmax(0,1fr)}}
+
+/* pricing */
+.per{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-top:22px}
+.per button{border:0;background:none;font:600 15px Inter,sans-serif;color:var(--ink2);padding:0 16px;min-height:40px;border-radius:9px;cursor:pointer}
+.per button[aria-pressed=true]{background:var(--blue);color:#fff}
+.per em{font-style:normal;font-size:12px;margin-left:6px;color:var(--green)}
+.per button[aria-pressed=true] em{color:#BBF7D0}
+.pr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;position:relative}
+.p.hot{border:2px solid var(--blue);box-shadow:0 20px 50px -20px rgba(0,86,255,.45)}
+.p.hot .badge{position:absolute;top:-12px;left:20px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px}
+.p.ent{background:var(--navy);color:#fff;border-color:transparent}
+.p.ent .ds,.p.ent li,.p.ent .pm{color:#CBD5E1}
+.p h3{font-size:18px}
+.p .ds{color:var(--mute);font-size:14px;line-height:1.45;min-height:40px}
+.p .pv{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.p .pm{font-size:14px;color:var(--mute);font-weight:500;letter-spacing:0}
+.p ul{list-style:none;margin:0;padding:0;display:grid;align-content:start;gap:8px;font-size:14.5px;color:var(--ink2);flex:1}
+.p li{display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+.p li svg{color:var(--green);width:17px;height:17px;margin-top:1px}
+.p .btn{width:100%}
+.p.ent .bo{color:#fff;border-color:rgba(255,255,255,.25)}
+.pnote{margin-top:18px;font-size:14px;color:var(--mute)}
+@media(max-width:1180px){.pr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.pr{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.fq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:6px;top:26px;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg);top:30px}
+details p{padding:0 0 20px;color:var(--ink2);max-width:680px}
+@media(max-width:860px){.fq{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.ct{background:radial-gradient(800px 400px at 100% 0%,rgba(0,86,255,.35),transparent 60%),var(--navy);color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.ct .lead{color:#CBD5E1}
+.chk{display:grid;gap:12px;margin-top:28px}
+.chk div{display:flex;gap:10px;color:#E2E8F0}
+.chk svg{color:#4ADE80}
+form{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:0 14px;min-height:48px;width:100%}
+textarea{padding:12px 14px;min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px var(--bwash)}
+form .btn{width:100%}
+.fine{font-size:13px;color:var(--mute)}
+.ok{display:none;text-align:center;padding:30px 10px;gap:10px}
+.ok svg{width:56px;height:56px;color:var(--green);margin:0 auto}
+form.sent .ok{display:grid}form.sent .fl{display:none}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:#060A16;color:#94A3B8;font-size:14.5px}
+.fg2{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font-size:14px;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.fb{border-top:1px solid rgba(255,255,255,.07);margin-top:40px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px}
+@media(max-width:760px){.fg2{grid-template-columns:repeat(2,minmax(0,1fr))}.fg2>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 32 32"><g fill="#334155"><circle cx="16" cy="2.6" r="1"/><circle cx="22.7" cy="4.4" r="1"/><circle cx="27.6" cy="9.3" r="1"/><circle cx="29.4" cy="16" r="1"/><circle cx="27.6" cy="22.7" r="1"/><circle cx="22.7" cy="27.6" r="1"/><circle cx="16" cy="29.4" r="1"/><circle cx="9.3" cy="27.6" r="1"/><circle cx="4.4" cy="22.7" r="1"/><circle cx="2.6" cy="16" r="1"/><circle cx="4.4" cy="9.3" r="1"/><circle cx="9.3" cy="4.4" r="1"/></g><g fill="#F1F5FF"><circle cx="16" cy="8.6" r="1.7"/><circle cx="22.41" cy="12.3" r="1.7"/><circle cx="22.41" cy="19.7" r="1.7"/><circle cx="16" cy="23.4" r="1.7"/><circle cx="9.59" cy="19.7" r="1.7"/><circle cx="9.59" cy="12.3" r="1.7"/></g><circle cx="16" cy="16" r="3.4" fill="#0056FF"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <nav class="nav" aria-label="Asosiy">
+    <a class="brand" href="#" aria-label="YADROO"><svg width="30" height="30"><use href="#logo"/></svg>YADROO<small>DATA</small></a>
+    <div class="links" id="links">
+      <a href="#mahsulot" data-i="n1">Mahsulot</a>
+      <a href="#qanday" data-i="n2">Qanday ishlaydi</a>
+      <a href="#integratsiya" data-i="n3">Integratsiyalar</a>
+      <a href="#narxlar" data-i="n4">Narxlar</a>
+      <a href="#savollar" data-i="n5">Savollar</a>
+      <a href="#aloqa" data-i="n6">Aloqa</a>
+    </div>
+    <div class="lang" role="group" aria-label="Til">
+      <button type="button" data-l="0" aria-pressed="true">UZ</button>
+      <button type="button" data-l="1" aria-pressed="false">RU</button>
+      <button type="button" data-l="2" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn bp" href="#aloqa" data-i="b1">Bepul boshlash</a>
+    <button class="burger" id="burger" type="button" aria-label="Menyu" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero band">
+  <div class="in hg">
+    <div>
+      <span class="pill"><b data-i="h0">Yangi</b><span data-i="h0b">O'zbek tilida savol bering, javobni raqam bilan oling</span></span>
+      <h1 data-i="h1">Barcha tizimlaringiz. Bitta aql.</h1>
+      <p class="lead" data-i="h2">YADROO 1C, BILLZ, Excel va boshqa tizimlaringizni bitta ekranga ulaydi. Biznes egasi sotuv, ombor, foyda va xodimlar bo'yicha real raqamlarni, ogohlantirishlarni va AI tavsiyalarini bir joyda ko'radi.</p>
+      <div class="cta">
+        <a class="btn bp" href="#aloqa"><span data-i="b2">Demo so'rash</span><svg class="i"><use href="#arrow"/></svg></a>
+        <a class="btn bg" href="https://claude.ai/artifact/FkecxrGp7iKkq6hShY3CEZ" target="_blank" rel="noopener"><svg class="i"><use href="#play"/></svg><span data-i="b3">Jonli demoni ko'rish</span></a>
+      </div>
+      <div class="stats">
+        <div><b data-i="s1v">1 ekran</b><span data-i="s1">barcha tizimlar uchun</span></div>
+        <div><b data-i="s2v">Faqat o'qish</b><span data-i="s2">tizimlaringizga tegmaydi</span></div>
+        <div><b>UZ · RU · EN</b><span data-i="s3">uch tilda ishlaydi</span></div>
+        <div><b>$0</b><span data-i="s4">bepul tarifdan boshlang</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="app" aria-label="YADROO boshqaruv paneli namunasi">
+        <div class="bar"><i></i><i></i><i></i><span class="u">app.yadroo.uz/overview</span><span class="ro" data-i="m0">Faqat o'qish</span></div>
+        <div class="aw">
+          <div class="side">
+            <span class="on"><svg class="i"><use href="#grid"/></svg><span data-i="m1">Umumiy holat</span></span>
+            <span><svg class="i"><use href="#chat"/></svg><span data-i="m2">AI yordamchi</span></span>
+            <span><svg class="i"><use href="#bell"/></svg><span data-i="m3">Ogohlantirishlar</span></span>
+            <span><svg class="i"><use href="#trend"/></svg><span data-i="m4">Prognoz</span></span>
+            <span><svg class="i"><use href="#file"/></svg><span data-i="m5">Hisobotlar</span></span>
+            <span><svg class="i"><use href="#db"/></svg><span data-i="m6">Manbalar</span></span>
+          </div>
+          <div class="main">
+            <div class="mh"><b data-i="m7">Bugungi holat</b><small data-i="m8">1C · BILLZ · Excel ulangan</small></div>
+            <div class="kpis">
+              <div class="k"><small data-i="k1">Sotuv, oy</small><b>1,56 mlrd</b><span class="up">+8,4%</span></div>
+              <div class="k"><small data-i="k2">Yalpi marja</small><b>33,5%</b><span class="up">+1,2 p.p.</span></div>
+              <div class="k"><small data-i="k3">Konversiya</small><b>20,1%</b><span class="dn">−0,9 p.p.</span></div>
+            </div>
+            <div class="ch"><svg id="chart" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+            <div class="ai">
+              <div class="q" id="tq"></div>
+              <div class="a" id="ta"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note" data-i="m9">Namuna ma'lumotlar, haqiqiy kompaniya emas</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in pg">
+    <div>
+      <h2 data-i="p1">Ma'lumot beshta tizimda. Qaror esa bitta odamda.</h2>
+      <p class="lead" data-i="p2">Kassada BILLZ, buxgalteriyada 1C, rejalar Excelda, mijozlar Telegramda. Egasi kerakli raqamni olish uchun har kuni hisobot so'raydi va kutadi.</p>
+      <div class="pains">
+        <div><svg class="i"><use href="#x"/></svg><span data-i="p3">Hisobot kechikadi, qaror kechagi raqamlar bilan qabul qilinadi</span></div>
+        <div><svg class="i"><use href="#x"/></svg><span data-i="p4">Har tizim o'z raqamini ko'rsatadi, qaysi biri to'g'ri ekani noma'lum</span></div>
+        <div><svg class="i"><use href="#x"/></svg><span data-i="p5">Muammo (qoldiq tugashi, marja tushishi) kech seziladi</span></div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="srcs">
+        <div class="src"><span class="dot" style="background:#E8B500">1C</span>1C<em data-i="p6">buxgalteriya</em></div>
+        <div class="src"><span class="dot" style="background:#7C3AED">B</span>BILLZ<em data-i="p7">kassa</em></div>
+        <div class="src"><span class="dot" style="background:#16A34A">X</span>Excel<em data-i="p8">reja</em></div>
+        <div class="src"><span class="dot" style="background:#0EA5E9">S</span>Sheets<em data-i="p9">ombor</em></div>
+      </div>
+      <div class="core"><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M0 14C30 14 30 44 44 44M0 34c22 0 22 10 44 10M0 54c22 0 22-10 44-10M0 74c30 0 30-30 44-30" fill="none" stroke="#0056FF" stroke-width="2" opacity=".5"/><path d="M44 44h44" stroke="#0056FF" stroke-width="3"/><circle cx="58" cy="44" r="14" fill="#0A0F1F"/><use href="#logo" x="47" y="33" width="22" height="22"/></svg></div>
+      <div class="out">
+        <b data-i="p10">YADROO paneli</b>
+        <p data-i="p11">Bitta to'g'ri raqam, har kuni avtomatik</p>
+        <div class="r"><span data-i="p12">Bugungi sotuv</span><span>52,1 mln</span></div>
+        <div class="r"><span data-i="p13">Qoldiq tugaydi</span><span data-i="p14">3 mahsulot</span></div>
+        <div class="r"><span data-i="p15">Eng yaxshi filial</span><span data-i="p16">Chilonzor</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="mahsulot">
+  <div class="in">
+    <div class="hd">
+      <h2 data-i="f0">Butun analitika bo'limi bitta tizimda</h2>
+      <p class="lead" data-i="f00">ERP'ingizni almashtirmaymiz. Mavjud tizimlaringiz ustida ishlaymiz va ularni egasiga tushunarli tilga o'giramiz.</p>
+    </div>
+    <div class="fg">
+      <div class="f big">
+        <div>
+          <div class="ico"><svg class="i"><use href="#chat"/></svg></div>
+          <h3 data-i="f1">AI yordamchi o'zbek tilida</h3>
+          <p style="margin-top:10px" data-i="f1d">Oddiy savol bering: "Qaysi mahsulot ko'p foyda beryapti?" YADROO ulangan tizimlardan javobni raqam, sabab va keyingi qadam bilan qaytaradi.</p>
+        </div>
+        <div class="chat">
+          <div class="q" data-i="f1q">Kecha nega sotuv tushdi?</div>
+          <div class="a" data-i="f1a">Kecha sotuv 11% past. Asosiy sabab: Yunusobod filialida 14:00–18:00 kassa ishlamagan. Tavsiya: BILLZ ulanishini tekshiring.</div>
+        </div>
+      </div>
+      <div class="f"><div class="ico"><svg class="i"><use href="#grid"/></svg></div><h3 data-i="f2">Yagona boshqaruv paneli</h3><p data-i="f2d">Sotuv, ombor, moliya va xodimlar bitta ekranda. Har kuni avtomatik yangilanadi.</p></div>
+      <div class="f"><div class="ico"><svg class="i"><use href="#bell"/></svg></div><h3 data-i="f3">Aqlli ogohlantirishlar</h3><p data-i="f3d">Qoldiq tugashi, marja tushishi yoki g'ayrioddiy chegirma haqida darhol Telegram orqali xabar.</p></div>
+      <div class="f"><div class="ico"><svg class="i"><use href="#trend"/></svg></div><h3 data-i="f4">Prognoz va reja</h3><p data-i="f4d">Keyingi oy sotuvi va pul oqimi prognozi. Reja va fakt farqi bir qarashda.</p></div>
+      <div class="f"><div class="ico"><svg class="i"><use href="#file"/></svg></div><h3 data-i="f5">Hisobotlar bir bosishda</h3><p data-i="f5d">Tayyor hisobotlarni Excel yoki CSV formatida yuklab oling va jamoaga yuboring.</p></div>
+      <div class="f"><div class="ico"><svg class="i"><use href="#spark"/></svg></div><span class="tag" data-i="f6t">Tez kunda</span><h3 data-i="f6">CEO AI</h3><p data-i="f6d">AI tavsiya beradi, harakat esa faqat sizning tasdig'ingiz bilan bajariladi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="qanday">
+  <div class="in">
+    <div class="hd">
+      <h2 data-i="w0">To'rt bosqichda tartibsiz ma'lumotdan aniq qarorga</h2>
+    </div>
+    <div class="steps">
+      <div class="st"><div class="n">1</div><small data-i="w1s">Ulash</small><h3 data-i="w1">Tizimlaringizni ulaymiz</h3><p data-i="w1d">1C, BILLZ, Excel yoki Google Sheets. Faqat o'qish huquqi bilan, hech narsa o'zgarmaydi.</p></div>
+      <div class="st"><div class="n">2</div><small data-i="w2s">Birlashtirish</small><h3 data-i="w2">Bitta modelga keltiramiz</h3><p data-i="w2d">Mahsulot, filial va mijoz nomlari bir xil ko'rinishga keladi. Takrorlar tozalanadi.</p></div>
+      <div class="st"><div class="n">3</div><small data-i="w3s">Tahlil</small><h3 data-i="w3">AI tahlil qiladi</h3><p data-i="w3d">Panel, ogohlantirishlar va prognozlar avtomatik tayyor bo'ladi. Savolingizga javob beradi.</p></div>
+      <div class="st fut"><div class="n">4</div><small data-i="w4s">Boshqaruv</small><h3 data-i="w4">Qaror va nazorat</h3><p data-i="w4d">CEO AI keyingi qadamni taklif qiladi, siz tasdiqlaysiz. Inson nazorati doim saqlanadi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="integratsiya">
+  <div class="in">
+    <div class="hd">
+      <h2 data-i="i0">O'zbekistonda ishlatiladigan tizimlar bilan ishlaydi</h2>
+      <p class="lead" data-i="i00">Sizdagi tizim ro'yxatda bo'lmasa ham, Excel eksporti yoki API orqali ulab beramiz.</p>
+    </div>
+    <div class="lg"><span><i class="s0"></i><span data-i="i1">Hozir ishlaydi</span></span><span><i class="s1"></i><span data-i="i2">Pilotdan keyin</span></span><span><i class="s2"></i><span data-i="i3">Rejada / so'rov bo'yicha</span></span></div>
+    <div class="ig" id="ints"></div>
+    <div class="ireq"><p data-i="i4">Kerakli integratsiya yo'qmi? Qaysi tizimdan foydalanishingizni yozing, ulash imkoniyatini tekshirib beramiz.</p><a class="btn bp" href="#aloqa" data-i="i5">Integratsiya so'rash</a></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="hd">
+      <h2 data-i="d0">Kimlar uchun</h2>
+      <p class="lead" data-i="d00">Birinchi navbatda chakana savdo va distributsiya. Platforma ko'p sohali, har bir kompaniya o'z ish maydonida ishlaydi.</p>
+    </div>
+    <div class="ind" id="inds"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <div class="hd"><h2 data-i="c0">Nega YADROO</h2></div>
+    <div class="cmp">
+      <table class="stack">
+        <thead><tr><th></th><th class="y">YADROO</th><th data-i="c1">Yangi ERP joriy qilish</th><th data-i="c2">Xorijiy BI tizim</th><th data-i="c3">Excel va analitik</th></tr></thead>
+        <tbody id="cmpb"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band sec">
+  <div class="in sg">
+    <div>
+      <h2 data-i="x0">Ma'lumotlaringiz sizniki bo'lib qoladi</h2>
+      <p class="lead" data-i="x00">YADROO tizimlaringizga faqat o'qish uchun ulanadi. Hech qanday yozuvni o'zgartirmaydi, o'chirmaydi va tashqariga sotmaydi.</p>
+    </div>
+    <div class="sl">
+      <div><svg class="i"><use href="#eye"/></svg><h3 data-i="x1">Faqat o'qish</h3><p data-i="x1d">ERP va kassadagi ma'lumotlar o'zgarmaydi. Ulanishni istalgan payt uzish mumkin.</p></div>
+      <div><svg class="i"><use href="#lock"/></svg><h3 data-i="x2">Shifrlangan aloqa</h3><p data-i="x2d">Ma'lumot uzatishda va saqlashda shifrlanadi.</p></div>
+      <div><svg class="i"><use href="#users"/></svg><h3 data-i="x3">Rollar bo'yicha kirish</h3><p data-i="x3d">Egasi hammasini, menejer faqat o'z bo'limini ko'radi.</p></div>
+      <div><svg class="i"><use href="#server"/></svg><h3 data-i="x4">O'z serveringizda</h3><p data-i="x4d">Enterprise mijozlar uchun kompaniya ichidagi serverga o'rnatish varianti.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="narxlar">
+  <div class="in">
+    <div class="hd">
+      <h2 data-i="r0">Bepul boshlang, o'sgan sari kengaytiring</h2>
+      <p class="lead" data-i="r00">Barcha tariflarda AI yordamchi va faqat o'qish xavfsizligi bor. Kartasiz sinab ko'ring.</p>
+      <div class="per" role="group" aria-label="To'lov davri"><button type="button" id="pm" aria-pressed="true" data-i="r1">Oylik</button><button type="button" id="py" aria-pressed="false"><span data-i="r2">Yillik</span><em>−20%</em></button></div>
+    </div>
+    <div class="pr" id="plans"></div>
+    <p class="pnote" data-i="r3">Narxlar AQSh dollarida, QQSsiz. To'lov so'mda Payme, Click yoki bank o'tkazmasi orqali.</p>
+  </div>
+</section>
+
+<section class="band alt" id="savollar">
+  <div class="in fq">
+    <div><h2 data-i="q0">Ko'p beriladigan savollar</h2><p class="lead" data-i="q00">Javob topilmadimi? Pastdagi forma orqali yozing.</p></div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band ct" id="aloqa">
+  <div class="in cg">
+    <div>
+      <h2 data-i="a0">Biznesingizni bitta ekranda ko'ring</h2>
+      <p class="lead" data-i="a00">Ariza qoldiring. Siz bilan bog'lanib, tizimlaringizni ko'rib chiqamiz va o'z raqamlaringiz asosida demo ko'rsatamiz.</p>
+      <div class="chk">
+        <div><svg class="i"><use href="#chk"/></svg><span data-i="a1">30 daqiqalik bepul demo</span></div>
+        <div><svg class="i"><use href="#chk"/></svg><span data-i="a2">Tizimlaringizni ulash imkoniyatini tekshirish</span></div>
+        <div><svg class="i"><use href="#chk"/></svg><span data-i="a3">Majburiyatsiz, kartasiz</span></div>
+      </div>
+    </div>
+    <form id="lead" novalidate>
+      <div class="fl" style="display:grid;gap:14px">
+        <div class="row">
+          <label><span data-i="l1">Ismingiz</span><input id="fn" name="name" required autocomplete="name"></label>
+          <label><span data-i="l2">Kompaniya</span><input id="fc" name="company" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label><span data-i="l3">Telefon</span><input id="fp" name="phone" type="tel" required placeholder="+998 __ ___ __ __" autocomplete="tel"></label>
+          <label><span>Telegram</span><input id="ft" name="telegram" placeholder="@username"></label>
+        </div>
+        <label><span data-i="l4">Qaysi tizimlardan foydalanasiz?</span>
+          <select id="fs" name="systems">
+            <option data-i="o1">1C</option><option>BILLZ</option><option data-i="o2">Excel / Google Sheets</option><option data-i="o3">Bir nechtasi</option><option data-i="o4">Boshqa</option>
+          </select></label>
+        <label><span data-i="l5">Izoh</span><textarea id="fm" name="message"></textarea></label>
+        <button class="btn bp" type="submit" data-i="l6">Ariza yuborish</button>
+        <p class="fine" id="err" data-i="l7">Ma'lumotlaringiz faqat siz bilan bog'lanish uchun ishlatiladi.</p>
+      </div>
+      <div class="ok"><svg class="i"><use href="#chk"/></svg><h3 data-i="l8">Rahmat! Arizangiz qabul qilindi</h3><p class="fine" data-i="l9">Tez orada siz bilan bog'lanamiz.</p><button class="btn bo" type="button" id="again" data-i="l10">Yana ariza</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <div class="fg2">
+      <div>
+        <a class="brand" href="#" style="color:#fff"><svg width="30" height="30"><use href="#logo"/></svg>YADROO<small>DATA</small></a>
+        <p style="margin-top:14px;max-width:340px" data-i="ft">Biznes egasi uchun barcha tizimlarni bitta aqlga ulaydigan platforma.</p>
+      </div>
+      <div><h4 data-i="fh1">Mahsulot</h4><ul><li><a href="#mahsulot" data-i="fa1">Imkoniyatlar</a></li><li><a href="#integratsiya" data-i="n3">Integratsiyalar</a></li><li><a href="#narxlar" data-i="n4">Narxlar</a></li></ul></div>
+      <div><h4 data-i="fh2">Kompaniya</h4><ul><li><a href="#qanday" data-i="n2">Qanday ishlaydi</a></li><li><a href="#savollar" data-i="n5">Savollar</a></li><li><a href="#aloqa" data-i="n6">Aloqa</a></li></ul></div>
+      <div><h4 data-i="fh3">Demo</h4><ul><li><a href="https://claude.ai/artifact/FkecxrGp7iKkq6hShY3CEZ" target="_blank" rel="noopener" data-i="b3">Jonli demoni ko'rish</a></li><li><a href="#aloqa" data-i="b2">Demo so'rash</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 YADROO</span><span data-i="fb">Toshkent, O'zbekiston</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const C=s=>`<svg class="i"><use href="#${s}"/></svg>`;
+let lang=0;
+try{lang=+(localStorage.getItem('yd-lang')||0)||0}catch(e){}
+let yearly=false;
+
+/* [uz] comes from HTML; L holds [ru,en] */
+const L={
+n1:['Продукт','Product'],n2:['Как работает','How it works'],n3:['Интеграции','Integrations'],n4:['Цены','Pricing'],n5:['Вопросы','FAQ'],n6:['Контакты','Contact'],
+b1:['Начать бесплатно','Start free'],b2:['Запросить демо','Request a demo'],b3:['Смотреть живое демо','See the live demo'],
+h0:['Новое','New'],h0b:['Спрашивайте на узбекском, получайте ответ в цифрах','Ask in Uzbek, get answers in numbers'],
+h1:['Все ваши системы. Один интеллект.','Your systems. One intelligence.'],
+h2:['YADROO подключает 1C, BILLZ, Excel и другие системы к одному экрану. Владелец видит реальные цифры по продажам, складу, прибыли и сотрудникам, оповещения и советы AI в одном месте.','YADROO connects 1C, BILLZ, Excel and your other systems to a single screen. The owner sees real numbers on sales, stock, profit and staff, plus alerts and AI advice, in one place.'],
+s1v:['1 экран','1 screen'],s1:['для всех систем','for every system'],s2v:['Только чтение','Read-only'],s2:['не трогает ваши системы','never changes your systems'],s3:['работает на трёх языках','works in three languages'],s4:['начните с бесплатного тарифа','start on the free plan'],
+m0:['Только чтение','Read-only'],m1:['Обзор','Overview'],m2:['AI помощник','AI assistant'],m3:['Оповещения','Alerts'],m4:['Прогноз','Forecast'],m5:['Отчёты','Reports'],m6:['Источники','Sources'],m7:['Сегодня','Today'],m8:['Подключены 1C · BILLZ · Excel','1C · BILLZ · Excel connected'],
+k1:['Продажи, месяц','Sales, month'],k2:['Валовая маржа','Gross margin'],k3:['Конверсия','Conversion'],m9:['Примерные данные, не реальная компания','Sample data, not a real company'],
+p1:['Данные в пяти системах. А решение принимает один человек.','Data lives in five systems. Decisions rest on one person.'],
+p2:['Касса в BILLZ, бухгалтерия в 1C, планы в Excel, клиенты в Telegram. Чтобы получить нужную цифру, владелец каждый день просит отчёт и ждёт.','Till in BILLZ, books in 1C, plans in Excel, customers in Telegram. To get one number, the owner asks for a report every day and waits.'],
+p3:['Отчёты опаздывают, решения принимаются по вчерашним цифрам','Reports run late, so decisions use yesterday’s numbers'],p4:['Каждая система показывает свою цифру, какая верна — неясно','Each system shows its own number, and no one knows which is right'],p5:['Проблемы (конец остатков, падение маржи) замечают поздно','Problems like stock-outs or falling margin are spotted too late'],
+p6:['бухгалтерия','accounting'],p7:['касса','POS'],p8:['план','plan'],p9:['склад','stock'],p10:['Панель YADROO','YADROO panel'],p11:['Одна верная цифра, каждый день автоматически','One right number, updated every day'],p12:['Продажи сегодня','Sales today'],p13:['Заканчивается остаток','Running out'],p14:['3 товара','3 items'],p15:['Лучший филиал','Top branch'],p16:['Чиланзар','Chilanzar'],
+f0:['Целый отдел аналитики в одной системе','A whole analytics team in one system'],f00:['Мы не заменяем вашу ERP. Мы работаем поверх существующих систем и переводим их на понятный владельцу язык.','We don’t replace your ERP. We sit on top of the systems you have and turn them into plain language for the owner.'],
+f1:['AI помощник на узбекском','AI assistant that speaks Uzbek'],f1d:['Задайте простой вопрос: «Какой товар приносит больше прибыли?» YADROO ответит из подключённых систем цифрой, причиной и следующим шагом.','Ask a plain question: “Which product earns the most?” YADROO answers from your connected systems with a number, a reason and a next step.'],
+f1q:['Почему вчера упали продажи?','Why did sales drop yesterday?'],f1a:['Вчера продажи на 11% ниже. Главная причина: в филиале Юнусабад касса не работала с 14:00 до 18:00. Совет: проверьте подключение BILLZ.','Sales were 11% lower yesterday. Main cause: the Yunusabad till was down from 14:00 to 18:00. Advice: check the BILLZ connection.'],
+f2:['Единая панель управления','One control panel'],f2d:['Продажи, склад, финансы и сотрудники на одном экране. Обновляется автоматически каждый день.','Sales, stock, finance and staff on one screen, refreshed automatically every day.'],
+f3:['Умные оповещения','Smart alerts'],f3d:['Сразу сообщение в Telegram о конце остатков, падении маржи или необычной скидке.','Instant Telegram messages when stock runs low, margin falls or an odd discount appears.'],
+f4:['Прогноз и план','Forecast and plan'],f4d:['Прогноз продаж и денежного потока на следующий месяц. Разница план–факт с одного взгляда.','Next month’s sales and cash-flow forecast, with plan versus actual at a glance.'],
+f5:['Отчёты в один клик','Reports in one click'],f5d:['Скачайте готовые отчёты в Excel или CSV и отправьте команде.','Download ready reports as Excel or CSV and send them to your team.'],
+f6t:['Скоро','Coming soon'],f6:['CEO AI','CEO AI'],f6d:['AI даёт совет, а действие выполняется только с вашего подтверждения.','The AI suggests, and nothing happens without your approval.'],
+w0:['Четыре шага от хаоса в данных к ясному решению','Four steps from messy data to a clear decision'],
+w1s:['Подключение','Connect'],w1:['Подключаем ваши системы','We connect your systems'],w1d:['1C, BILLZ, Excel или Google Sheets. Только чтение, ничего не меняется.','1C, BILLZ, Excel or Google Sheets, read-only, so nothing changes.'],
+w2s:['Объединение','Unify'],w2:['Приводим к одной модели','We bring it into one model'],w2d:['Названия товаров, филиалов и клиентов приводятся к одному виду. Дубли удаляются.','Product, branch and customer names are matched up and duplicates removed.'],
+w3s:['Анализ','Intelligence'],w3:['AI анализирует','AI does the analysis'],w3d:['Панель, оповещения и прогнозы готовы автоматически. Отвечает на ваши вопросы.','Dashboards, alerts and forecasts build themselves, and it answers your questions.'],
+w4s:['Управление','Control'],w4:['Решение и контроль','Decide and control'],w4d:['CEO AI предлагает следующий шаг, вы подтверждаете. Контроль всегда за человеком.','CEO AI proposes the next step and you approve it. A person stays in control.'],
+i0:['Работает с системами, которые используют в Узбекистане','Works with the systems businesses in Uzbekistan use'],i00:['Если вашей системы нет в списке, подключим через выгрузку Excel или API.','If your system isn’t listed, we connect it through an Excel export or an API.'],
+i1:['Работает сейчас','Live now'],i2:['После пилота','After pilot'],i3:['В планах / по запросу','Planned / on request'],i4:['Нужной интеграции нет? Напишите, какой системой пользуетесь, и мы проверим возможность подключения.','Missing an integration? Tell us which system you use and we’ll check how to connect it.'],i5:['Запросить интеграцию','Request an integration'],
+d0:['Для кого','Who it’s for'],d00:['В первую очередь розница и дистрибуция. Платформа многоотраслевая, у каждой компании своё рабочее пространство.','Retail and distribution first. The platform covers many industries, and each company gets its own workspace.'],
+c0:['Почему YADROO','Why YADROO'],c1:['Внедрение новой ERP','Rolling out a new ERP'],c2:['Зарубежная BI-система','Foreign BI tool'],c3:['Excel и аналитик','Excel plus an analyst'],
+x0:['Ваши данные остаются вашими','Your data stays yours'],x00:['YADROO подключается к вашим системам только для чтения. Ничего не меняет, не удаляет и не продаёт третьим лицам.','YADROO connects to your systems read-only. It never edits, deletes or sells your records.'],
+x1:['Только чтение','Read-only'],x1d:['Данные в ERP и кассе не меняются. Подключение можно отключить в любой момент.','Nothing in your ERP or POS changes, and you can disconnect at any time.'],
+x2:['Шифрованная связь','Encrypted'],x2d:['Данные шифруются при передаче и хранении.','Data is encrypted in transit and at rest.'],
+x3:['Доступ по ролям','Role-based access'],x3d:['Владелец видит всё, менеджер только свой отдел.','The owner sees everything, a manager sees only their area.'],
+x4:['На вашем сервере','On your own server'],x4d:['Для Enterprise клиентов есть установка на сервер внутри компании.','Enterprise customers can install it on an in-house server.'],
+r0:['Начните бесплатно, расширяйтесь по мере роста','Start free, grow as you go'],r00:['Во всех тарифах есть AI помощник и защита только для чтения. Попробуйте без карты.','Every plan includes the AI assistant and read-only safety. Try it without a card.'],r1:['Помесячно','Monthly'],r2:['Ежегодно','Yearly'],
+r3:['Цены в долларах США, без НДС. Оплата в сумах через Payme, Click или банковский перевод.','Prices in US dollars, excluding VAT. Pay in sum via Payme, Click or bank transfer.'],
+q0:['Частые вопросы','Frequently asked questions'],q00:['Не нашли ответ? Напишите через форму ниже.','Didn’t find an answer? Write to us using the form below.'],
+a0:['Увидьте весь бизнес на одном экране','See your whole business on one screen'],a00:['Оставьте заявку. Мы свяжемся, посмотрим ваши системы и покажем демо на ваших цифрах.','Leave a request. We’ll get in touch, look at your systems and show a demo on your own numbers.'],
+a1:['Бесплатное демо на 30 минут','Free 30-minute demo'],a2:['Проверка подключения ваших систем','A check of how your systems connect'],a3:['Без обязательств и без карты','No commitment, no card'],
+l1:['Ваше имя','Your name'],l2:['Компания','Company'],l3:['Телефон','Phone'],l4:['Какими системами пользуетесь?','Which systems do you use?'],l5:['Комментарий','Comment'],l6:['Отправить заявку','Send request'],l7:['Ваши данные используются только для связи с вами.','We use your details only to contact you.'],
+l8:['Спасибо! Заявка принята','Thank you! Request received'],l9:['Скоро свяжемся с вами.','We’ll be in touch soon.'],l10:['Ещё заявка','Another request'],
+o1:['1C','1C'],o2:['Excel / Google Sheets','Excel / Google Sheets'],o3:['Несколько','Several'],o4:['Другое','Other'],
+ft:['Платформа, которая объединяет все системы бизнеса в один интеллект для владельца.','The platform that joins every business system into one intelligence for the owner.'],
+fh1:['Продукт','Product'],fh2:['Компания','Company'],fh3:['Демо','Demo'],fa1:['Возможности','Features'],fb:['Ташкент, Узбекистан','Tashkent, Uzbekistan']
+};
+const els=[...document.querySelectorAll('[data-i]')];
+els.forEach(e=>{e._uz=e.textContent});
+const T=a=>a[lang]??a[0];
+
+const ints=[
+['1C','#E8B500','1C:Бухгалтерия, УТ',0],['Excel','#16A34A','.xlsx, .csv',0],['Google Sheets','#0EA5E9',['Jadvallar','Таблицы','Spreadsheets'],0],['BILLZ','#7C3AED',['Kassa va ombor','Касса и склад','POS and stock'],0],
+['Telegram','#229ED9',['Ogohlantirishlar','Оповещения','Alerts'],0],['Smartup','#F97316',['Distributsiya','Дистрибуция','Distribution'],1],['amoCRM','#2563EB','CRM',2],['Bitrix24','#06B6D4','CRM',2],
+['iiko','#DC2626','HoReCa',2],['Odoo','#875A7B','ERP',2],['SAP','#0A6ED1','Enterprise ERP',2],['API','#334155',['Istalgan tizim','Любая система','Any system'],2]];
+const ind=[
+[['Chakana savdo','Розница','Retail'],['Birinchi yo\'nalish','Первое направление','First focus'],[['Filiallar bo\'yicha sotuv','Продажи по филиалам','Sales by branch'],['Qoldiq va aylanma','Остатки и оборот','Stock and turnover'],['Kassir va konversiya','Кассиры и конверсия','Cashiers and conversion']],1],
+[['Distributsiya','Дистрибуция','Distribution'],['Agentlar va qarzdorlik','Агенты и дебиторка','Agents and receivables'],[['Agent rejasi','План агентов','Agent targets'],['Debitorlik','Дебиторка','Receivables'],['Hududlar','Территории','Territories']],0],
+[['HoReCa','HoReCa','HoReCa'],['Restoran va kafelar','Рестораны и кафе','Restaurants and cafés'],[['O\'rtacha chek','Средний чек','Average ticket'],['Food cost','Food cost','Food cost'],['Filiallar','Филиалы','Branches']],0],
+[['Ishlab chiqarish','Производство','Manufacturing'],['FMCG va sexlar','FMCG и цеха','FMCG and workshops'],[['Tannarx','Себестоимость','Unit cost'],['Xomashyo','Сырьё','Raw materials'],['Reja/fakt','План/факт','Plan vs actual']],0]];
+const cmp=[
+[['Joriy qilish muddati','Срок запуска','Time to launch'],['1–2 hafta','1–2 недели','1–2 weeks'],['6–12 oy','6–12 месяцев','6–12 months'],['1–3 oy','1–3 месяца','1–3 months'],['Doimiy qo\'l mehnati','Постоянный ручной труд','Ongoing manual work']],
+[['Mavjud tizimlar','Текущие системы','Current systems'],['Saqlanadi','Остаются','Stay as they are'],['Almashtiriladi','Заменяются','Replaced'],['Saqlanadi','Остаются','Stay as they are'],['Saqlanadi','Остаются','Stay as they are']],
+[['O\'zbek tili','Узбекский язык','Uzbek language'],['To\'liq, AI bilan','Полностью, с AI','Full, with AI'],['Qisman','Частично','Partly'],['Yo\'q','Нет','No'],['Ha','Да','Yes']],
+[['1C va BILLZ','1C и BILLZ','1C and BILLZ'],['Tayyor ulanish','Готовое подключение','Ready connector'],['Migratsiya kerak','Нужна миграция','Needs migration'],['Dasturchi kerak','Нужен программист','Needs a developer'],['Qo\'lda eksport','Ручная выгрузка','Manual export']],
+[['Analitik kerakmi','Нужен аналитик','Analyst needed'],['Yo\'q','Нет','No'],['Ha','Да','Yes'],['Ha','Да','Yes'],['Ha','Да','Yes']],
+[['Boshlang\'ich narx','Стартовая цена','Starting price'],['$0 dan','от $0','From $0'],['Katta loyiha','Крупный проект','Large project'],['Har foydalanuvchiga','За пользователя','Per user'],['Analitik maoshi','Зарплата аналитика','Analyst salary']]];
+const plans=[
+['Bepul',0,['O\'rganish va sinab ko\'rish uchun','Чтобы изучить и попробовать','To learn and try it out'],[['1 ta manba (Excel)','1 источник (Excel)','1 source (Excel)'],['Asosiy panel','Базовая панель','Core dashboard'],['AI: kuniga 10 savol','AI: 10 вопросов в день','AI: 10 questions a day'],['1 foydalanuvchi','1 пользователь','1 user']],['Bepul boshlash','Начать бесплатно','Start free']],
+['Lite',49,['Kichik do\'kon va bitta filial','Небольшой магазин, один филиал','A small shop, one branch'],[['2 ta manba','2 источника','2 sources'],['Kunlik yangilanish','Ежедневное обновление','Daily refresh'],['Telegram ogohlantirishlar','Оповещения в Telegram','Telegram alerts'],['3 foydalanuvchi','3 пользователя','3 users']],['Tanlash','Выбрать','Choose']],
+['Plus',149,['O\'sayotgan biznes, bir nechta filial','Растущий бизнес, несколько филиалов','Growing business, several branches'],[['5 ta manba: 1C, BILLZ va boshq.','5 источников: 1C, BILLZ и др.','5 sources incl. 1C, BILLZ'],['Soatlik yangilanish','Ежечасное обновление','Hourly refresh'],['Prognoz va reja/fakt','Прогноз и план/факт','Forecast and plan vs actual'],['10 foydalanuvchi','10 пользователей','10 users']],['Tanlash','Выбрать','Choose'],1],
+['Pro',490,['Tarmoq va distributorlar','Сети и дистрибьюторы','Chains and distributors'],[['Cheklanmagan manbalar','Без лимита источников','Unlimited sources'],['Rollar va filiallar bo\'yicha kirish','Доступ по ролям и филиалам','Access by role and branch'],['Kengaytirilgan AI tahlil','Расширенный AI анализ','Advanced AI analysis'],['Shaxsiy menejer','Персональный менеджер','Dedicated manager']],['Tanlash','Выбрать','Choose']],
+['Enterprise',-1,['Yirik kompaniyalar va xoldinglar','Крупные компании и холдинги','Large companies and holdings'],[['Hech qanday cheklov yo\'q','Без ограничений','No limits'],['SAP, Oracle, 1C:ERP ulanishi','Подключение SAP, Oracle, 1C:ERP','SAP, Oracle, 1C:ERP connectors'],['O\'z serveringizga o\'rnatish','Установка на ваш сервер','Install on your own server'],['SLA va CEO AI','SLA и CEO AI','SLA and CEO AI']],['Bog\'lanish','Связаться','Contact us']]];
+const faq=[
+[['YADROO ERP\'ni almashtiradimi?','YADROO заменяет ERP?','Does YADROO replace my ERP?'],['Yo\'q. YADROO mavjud tizimlaringiz ustida ishlaydi: 1C, BILLZ, Excel o\'z joyida qoladi, biz ulardan ma\'lumotni faqat o\'qiymiz.','Нет. YADROO работает поверх ваших систем: 1C, BILLZ и Excel остаются на месте, мы только читаем из них данные.','No. YADROO sits on top of what you have: 1C, BILLZ and Excel stay in place, and we only read data from them.']],
+[['Ulash qancha vaqt oladi?','Сколько занимает подключение?','How long does setup take?'],['Excel va Google Sheets bir necha daqiqada ulanadi. 1C va BILLZ odatda 1–2 hafta ichida, tizim sozlamalariga qarab.','Excel и Google Sheets подключаются за минуты. 1C и BILLZ обычно за 1–2 недели, в зависимости от настроек.','Excel and Google Sheets connect in minutes. 1C and BILLZ usually take 1–2 weeks, depending on your setup.']],
+[['Ma\'lumotlarim xavfsizmi?','Мои данные в безопасности?','Is my data safe?'],['Ulanish faqat o\'qish huquqi bilan bo\'ladi, ma\'lumot shifrlanadi va uchinchi shaxslarga berilmaydi. Enterprise uchun o\'z serveringizga o\'rnatish mumkin.','Подключение только на чтение, данные шифруются и не передаются третьим лицам. Для Enterprise возможна установка на ваш сервер.','Access is read-only, data is encrypted and never shared with third parties. Enterprise can install on its own server.']],
+[['1C\'da API bo\'lmasa-chi?','А если в 1C нет API?','What if my 1C has no API?'],['OData, avtomatik eksport yoki kompaniya ichiga o\'rnatiladigan kichik agent orqali ulaymiz.','Подключим через OData, автоматическую выгрузку или небольшой агент внутри компании.','We connect through OData, an automatic export, or a small agent installed inside your network.']],
+[['AI qaysi tilda javob beradi?','На каком языке отвечает AI?','Which language does the AI answer in?'],['O\'zbek, rus va ingliz tillarida. Savolni qaysi tilda bersangiz, o\'sha tilda javob oladi.','На узбекском, русском и английском. На каком языке спросите, на том и ответит.','Uzbek, Russian and English. It answers in the language you ask in.']],
+[['Bepul tarifda nima bor?','Что входит в бесплатный тариф?','What’s in the free plan?'],['Bitta Excel manbasi, asosiy panel va kuniga 10 ta AI savol. Karta talab qilinmaydi, istalgan payt yuqori tarifga o\'tish mumkin.','Один источник Excel, базовая панель и 10 вопросов AI в день. Карта не нужна, перейти на старший тариф можно в любой момент.','One Excel source, the core dashboard and 10 AI questions a day. No card needed, and you can upgrade any time.']],
+[['Bir nechta kompaniyam bo\'lsa-chi?','А если у меня несколько компаний?','What if I own several companies?'],['Har bir kompaniya alohida ish maydonida ishlaydi, egasi ular orasida bir bosishda o\'tadi.','Каждая компания работает в своём рабочем пространстве, владелец переключается между ними в один клик.','Each company gets its own workspace, and the owner switches between them in one click.']]];
+
+const render=()=>{
+  document.documentElement.lang=['uz','ru','en'][lang];
+  els.forEach(e=>{const v=L[e.dataset.i];e.textContent=lang&&v?v[lang-1]:e._uz});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===lang));
+  const st=[['Hozir','Сейчас','Live'],['Pilotdan keyin','После пилота','After pilot'],['Rejada','В планах','Planned']];
+  document.getElementById('ints').innerHTML=ints.map(([n,c,d,s])=>`<div class="it"><span class="dot" style="background:${c}">${n.slice(0,2)}</span><div><b>${n}</b><span>${typeof d==='string'?d:T(d)}</span></div><i class="st8 s${s}" title="${T(st[s])}"></i></div>`).join('');
+  document.getElementById('inds').innerHTML=ind.map(([n,d,l,on])=>`<div class="in2${on?' on':''}"><h3>${T(n)}</h3><p>${T(d)}</p><ul>${l.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div>`).join('');
+  document.getElementById('cmpb').innerHTML=cmp.map(r=>`<tr>${r.map((c,i)=>`<td${i===1?' class="y"':''}>${T(c)}</td>`).join('')}</tr>`).join('');
+  const per=[' / oy',' / мес',' / mo'][lang], from=['dan','от ','From '][lang], hot=['Eng mashhur','Популярный','Most popular'][lang];
+  document.getElementById('plans').innerHTML=plans.map(([n,p,d,f,b,h])=>{
+    const v=p<0?'$3K+':'$'+(yearly?Math.round(p*.8):p);
+    const nm=n==='Bepul'?T(['Bepul','Бесплатный','Free']):n;
+    return `<div class="p${h?' hot':''}${p<0?' ent':''}">${h?`<span class="badge">${hot}</span>`:''}<h3>${nm}</h3><p class="ds">${T(d)}</p><div class="pv">${v}<span class="pm">${p>0?per:p<0?per:''}</span></div><ul>${f.map(x=>`<li>${C('chk')}<span>${T(x)}</span></li>`).join('')}</ul><a class="btn ${h?'bp':'bo'}" href="#aloqa">${T(b)}</a></div>`}).join('');
+  document.getElementById('faq').innerHTML=faq.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${T(q)}</summary><p>${T(a)}</p></details>`).join('');
+  type();
+};
+
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=+b.dataset.l;try{localStorage.setItem('yd-lang',lang)}catch(e){}render()}));
+const pm=document.getElementById('pm'),py=document.getElementById('py');
+pm.addEventListener('click',()=>{yearly=false;pm.setAttribute('aria-pressed',true);py.setAttribute('aria-pressed',false);render()});
+py.addEventListener('click',()=>{yearly=true;py.setAttribute('aria-pressed',true);pm.setAttribute('aria-pressed',false);render()});
+
+const top=document.getElementById('top'),bg=document.getElementById('burger');
+bg.addEventListener('click',()=>{const o=top.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+document.getElementById('links').addEventListener('click',e=>{if(e.target.closest('a')){top.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+/* chart */
+const svg=document.getElementById('chart');
+const a=[42,48,45,53,51,58,55,62,60,67,64,72],b=[38,40,43,44,47,48,51,52,55,56,58,61];
+const pts=(d,mx)=>d.map((v,i)=>[i/(d.length-1)*400,120-v/80*110]);
+const line=p=>p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+const pa=pts(a),pb=pts(b);
+svg.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0056FF" stop-opacity=".45"/><stop offset="1" stop-color="#0056FF" stop-opacity="0"/></linearGradient></defs>
+${[30,60,90].map(y=>`<line x1="0" x2="400" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.06)"/>`).join('')}
+<path d="${line(pa)} L400 120 L0 120Z" fill="url(#gf)"/>
+<path d="${line(pb)}" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+<path d="${line(pa)}" fill="none" stroke="#3B82F6" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+
+/* typing demo */
+const QA=[
+[['Mart oyida qaysi filial rejani bajarmadi?','Какой филиал не выполнил план в марте?','Which branch missed its March target?'],['<b>Yunusobod</b> filiali rejaning 87% ini bajardi. Sabab: 3 ta top mahsulot 9 kun qoldiqda bo\'lmagan. Tavsiya: avtobuyurtma chegarasini oshiring.','<b>Юнусабад</b> выполнил план на 87%. Причина: 3 топ-товара отсутствовали 9 дней. Совет: поднимите порог автозаказа.','<b>Yunusabad</b> hit 87% of target. Cause: 3 top items were out of stock for 9 days. Advice: raise the reorder threshold.']],
+[['Qaysi mahsulot eng ko\'p foyda beryapti?','Какой товар приносит больше всего прибыли?','Which product earns the most profit?'],['<b>Ko\'rpa to\'plami "Premium"</b>: oylik foyda 48 mln so\'m, marja 41%. U umumiy foydaning 12% ini beradi.','<b>Комплект «Premium»</b>: прибыль 48 млн сум в месяц, маржа 41%. Это 12% всей прибыли.','<b>“Premium” bedding set</b>: 48M sum profit a month at 41% margin, 12% of total profit.']]];
+const tq=document.getElementById('tq'),ta=document.getElementById('ta');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tid=null,qi=0;
+function type(){
+  clearTimeout(tid);
+  const [q,ans]=QA[qi%QA.length];const Q=T(q),A=T(ans);
+  if(rm){tq.textContent=Q;ta.innerHTML=A;return}
+  let i=0;tq.textContent='';ta.innerHTML='';ta.classList.remove('cur');
+  const s1=()=>{tq.textContent=Q.slice(0,++i);if(i<Q.length)tid=setTimeout(s1,34);else{i=0;ta.classList.add('cur');ta.textContent=T(['Tahlil qilinmoqda…','Анализирую…','Analyzing…']);tid=setTimeout(s2,900)}};
+  const plain=A.replace(/<\/?b>/g,'');
+  const s2=()=>{i+=2;ta.textContent=plain.slice(0,i);if(i<plain.length)tid=setTimeout(s2,18);else{ta.classList.remove('cur');ta.innerHTML=A;qi++;tid=setTimeout(type,5200)}};
+  s1();
+}
+
+/* form */
+const f=document.getElementById('lead'),err=document.getElementById('err');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('fn'),p=document.getElementById('fp');
+  if(!n.value.trim()||p.value.replace(/\D/g,'').length<9){err.style.color='#DC2626';err.textContent=T(['Ism va telefon raqamini kiriting','Укажите имя и телефон','Please enter your name and phone']);(n.value.trim()?p:n).focus();return}
+  err.style.color='';f.classList.add('sent');f.reset();
+});
+document.getElementById('again').addEventListener('click',()=>f.classList.remove('sent'));
+
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

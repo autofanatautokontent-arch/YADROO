@@ -4,7 +4,7 @@
 
 - **Rahbar rejimi**: Bosh sahifa, Hisobotlar, AI yordamchi, Ulanishlar, Telegram ogohlantirishlar, ROI hisob-kitobi, Sozlamalar.
 - **Mutaxassis rejimi**: Pipelines, Lakehouse, SQL, Data Catalog, Data Quality, Governance.
-- Soha paketlari: QSR, FMCG, Retail, hamda Yasa Home pilot ish maydoni.
+- Soha paketlari: QSR, FMCG, Retail, hamda Yasa Home, Dunyo Family va Vintex pilot ish maydonlari.
 - Tillar: UZ / EN / RU. Valyuta: soʻm / $.
 
 ## MVP rejimi (Yasa Home)
@@ -17,6 +17,12 @@ Ilova kirish sahifasisiz, toʻgʻridan-toʻgʻri **Yasa Home** pilot ish maydoni
 - Hisobotlarda "Excel" tugmasi sahifadagi jadvallarni haqiqiy CSV fayl qilib yuklab beradi.
 
 Toʻliq koʻp sohali demo (QSR, FMCG, Retail va Mutaxassis rejimi) uchun manzilga `?full=1` qoʻshing.
+
+## Vintex demosi (qurilish mollari, B2B)
+
+`?ws=vintex` yoki `#vintex` bilan ochiladi; `npm run build:vintex` shu ish maydoni bilan ochiladigan build tayyorlaydi (`dist-vintex/`). Barcha raqamlar taxminiy (`sample: 1`).
+
+**Qarzlar** boʻlimi (`src/pages/executive/debts.js`) `debts` maʼlumoti bor har qanday ish maydonida chiqadi: qarzdorlar, undirish rejasi, kutilayotgan tushum, limitlar, menejerlar, akt sverka. Hamma summa hisob-fakturalardan hisoblanadi.
 
 ## Ishga tushirish
 

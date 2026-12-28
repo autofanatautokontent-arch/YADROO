@@ -3,6 +3,7 @@ import { $, $$ } from '../../core/utils.js';
 import { S } from '../../core/state.js';
 import { A } from '../../core/actions.js';
 import { toast } from '../../core/toasts.js';
+import { downloadFile } from '../../core/table.js';
 import { MVP } from '../../core/mvp.js';
 import { SHIFT, hasMonth, livePlan, shiftMonths } from '../../core/clock.js';
 import { T } from '../../data/industry-packs.js';
@@ -24,7 +25,7 @@ if (MVP) {
     const m = Math.floor((Date.now() - SYNC.at) / 60e3);
     return m < 1 ? T(['just now', 'hozirgina', 'только что']) : T([`${m} min ago`, `${m} daq oldin`, `${m} мин назад`]);
   };
-  G.syncChip = () => `<button class="sync-chip ${SYNC.busy ? 'busy' : ''}" data-a="mvpSync" data-noi18n data-tip="${T(['Connected systems are refreshed every 15 minutes', 'Ulangan tizimlar har 15 daqiqada yangilanadi', 'Подключённые системы обновляются каждые 15 минут'])}"><span class="sd ${SYNC.busy ? 'warn' : 'ok'}"></span><span class="sc-t">${SYNC.busy ? T(['Syncing…', 'Sinxronlanmoqda…', 'Синхронизация…']) : T(['Synced', 'Sinxronlangan', 'Синхронизировано']) + ' · ' + ago()}</span></button>`;
+  G.syncChip = () => P().sample ? `<span class="sync-chip" data-noi18n><span class="sd"></span><span class="sc-t">${T(['Sample data', 'Namuna maʼlumot', 'Пример данных'])}</span></span>` : `<button class="sync-chip ${SYNC.busy ? 'busy' : ''}" data-a="mvpSync" data-noi18n data-tip="${T(['Connected systems are refreshed every 15 minutes', 'Ulangan tizimlar har 15 daqiqada yangilanadi', 'Подключённые системы обновляются каждые 15 минут'])}"><span class="sd ${SYNC.busy ? 'warn' : 'ok'}"></span><span class="sc-t">${SYNC.busy ? T(['Syncing…', 'Sinxronlanmoqda…', 'Синхронизация…']) : T(['Synced', 'Sinxronlangan', 'Синхронизировано']) + ' · ' + ago()}</span></button>`;
   const paintSync = () => { const b = $('.sync-chip'); if (b) b.outerHTML = G.syncChip(); };
   setInterval(paintSync, 30e3);
   A.mvpSync = () => {
@@ -44,11 +45,9 @@ if (MVP) {
     const cell = s => `"${String(s).replace(/\s+/g, ' ').trim().replace(/"/g, '""')}"`;
     const csv = tables.map(t => $$('tr', t).map(r => $$('th,td', r).map(c => cell(c.textContent)).join(';')).join('\r\n')).join('\r\n\r\n');
     const name = P().company.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + (S.params[0] || S.route) + '-' + new Date().toISOString().slice(0, 10) + '.csv';
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast(T(['Excel file downloaded', 'Excel fayl yuklab olindi', 'Excel-файл скачан']), { type: 'success', sub: name });
+    downloadFile(name, '\ufeff' + csv, 'text/csv;charset=utf-8').then(ok => ok
+      ? toast(T(['Excel file downloaded', 'Excel fayl yuklab olindi', 'Excel-файл скачан']), { type: 'success', sub: name })
+      : toast(T(['The file was not saved', 'Fayl saqlanmadi', 'Файл не сохранён']), { type: 'warn' }));
   };
 
 

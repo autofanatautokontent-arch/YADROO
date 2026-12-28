@@ -72,9 +72,9 @@ function xInsightDrawer(i) {
   if (!i) return;
   drawer({ title: T(i.title), sub: T(SEV[i.sev]) + ' · ' + esc(P().company), body: `<div data-noi18n class="col gap12"><div class="ex-tags" style="margin:0"><span class="badge ${TONE[i.sev]}">${T(i.impact)}</span>${sysChips(i.sys)}</div><p style="font-size:14px;line-height:1.6;color:var(--text-2)">${T(i.text)}</p>
     <div class="note">${ic('sparkles')}<span>${T(['YADROO checks this signal every hour and sends it to Telegram if it gets worse.', 'YADROO bu signalni har soatda tekshiradi va yomonlashsa Telegramga yuboradi.', 'YADROO проверяет этот сигнал каждый час и шлёт в Telegram, если стало хуже.'])}</span></div>
-    <div class="row wrap"><button class="btn btn-primary" data-a="xAskGo" data-q="${esc(T(P().questions[0].q))}">${ic('sparkles')}${T(['Ask AI about it', 'AIʼdan soʻrash', 'Спросить ИИ'])}</button><button class="btn" data-a="xShareTg">${ic('send')}${T(['Send to Telegram', 'Telegramga yuborish', 'Отправить в Telegram'])}</button></div></div>` });
+    <div class="row wrap"><button class="btn btn-primary" data-a="xAskGo" data-q="${esc(T(P().questions[i.ask || 0].q))}">${ic('sparkles')}${T(['Ask AI about it', 'AIʼdan soʻrash', 'Спросить ИИ'])}</button>${i.go ? `<button class="btn" data-a="go" data-to="${i.go[0]}">${ic('arrowRight')}${T(i.go[1])}</button>` : ''}<button class="btn" data-a="xShareTg">${ic('send')}${T(['Send to Telegram', 'Telegramga yuborish', 'Отправить в Telegram'])}</button></div></div>` });
 }
-A.xShareTg = () => toast(T(mv(['Sent to Telegram', 'Telegramga yuborildi', 'Отправлено в Telegram'], ['Sent to Telegram (demo)', 'Telegramga yuborildi (demo)', 'Отправлено в Telegram (демо)'])), { sub: T(P().recipients[0]) });
+A.xShareTg = () => P().sample ? toast(T(['Telegram message is ready', 'Telegram xabari tayyor', 'Сообщение для Telegram готово']), { type: 'info', sub: T(['Sample mode: nothing is actually sent.', 'Namuna rejimi: haqiqatda yuborilmaydi.', 'Режим примера: на самом деле не отправляется.']) }) : toast(T(mv(['Sent to Telegram', 'Telegramga yuborildi', 'Отправлено в Telegram'], ['Sent to Telegram (demo)', 'Telegramga yuborildi (demo)', 'Отправлено в Telegram (демо)'])), { sub: T(P().recipients[0]) });
 
 export { XH, renderExecHome, drawXTrend, planCard, rankCard, xInsightDrawer };
 

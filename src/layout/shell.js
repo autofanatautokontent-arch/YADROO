@@ -20,24 +20,26 @@ const PAGES = {};
 const NAV = [
   { sec: null, items: [['overview', 'Overview', 'overview']] },
   { sec: 'Data', items: [['sources', 'Data Sources', 'plug'], ['pipelines', 'Pipelines', 'workflow'], ['lakehouse', 'Lakehouse', 'layers']] },
-  { sec: 'Analytics', items: [['sql', 'SQL Workspace', 'terminal'], ['dashboards', 'Dashboards', 'chart']] },
+  { sec: 'Analytics', items: [['sql', 'SQL Workspace', 'terminal'], ['dashboards', 'Dashboards', 'chart'], ['debts', 'Debts', 'wallet']] },
   { sec: 'Intelligence', items: [['ai', 'AI Intelligence', 'sparkles']] },
   { sec: 'Trust', items: [['catalog', 'Data Catalog', 'book'], ['quality', 'Data Quality', 'badge'], ['governance', 'Governance', 'shieldLock']] },
   { sec: 'Workspace', items: [['alerts', 'Alerts & Telegram', 'bell'], ['settings', 'Settings', 'settings']] }
 ];
-const NAV_FLAT = NAV.flatMap(g => g.items);
+const NAV_FLAT = NAV.flatMap(g => g.items).filter(([id]) => id !== 'debts');
+/* The debts section exists only for companies that sell on credit (pack.debts) */
+const pageOn = id => id !== 'debts' || !!P().debts;
 /* Rahbar (executive) mode: 5 plain-language sections; technical modules stay reachable in Mutaxassis mode */
 const NAV_EXEC = [
-  { sec: null, items: [['overview', ['Home', 'Bosh sahifa', 'Главная'], 'overview'], ['dashboards', ['Reports', 'Hisobotlar', 'Отчёты'], 'chart'], ['ai', ['AI Assistant', 'AI yordamchi', 'ИИ-ассистент'], 'sparkles'], ['sources', ['Connections', 'Ulanishlar', 'Подключения'], 'plug'], ['alerts', ['Telegram alerts', 'Telegram ogohlantirish', 'Telegram-уведомления'], 'bell']] },
+  { sec: null, items: [['overview', ['Home', 'Bosh sahifa', 'Главная'], 'overview'], ['dashboards', ['Reports', 'Hisobotlar', 'Отчёты'], 'chart'], ['debts', ['Debts', 'Qarzlar', 'Долги'], 'wallet'], ['ai', ['AI Assistant', 'AI yordamchi', 'ИИ-ассистент'], 'sparkles'], ['sources', ['Connections', 'Ulanishlar', 'Подключения'], 'plug'], ['alerts', ['Telegram alerts', 'Telegram ogohlantirish', 'Telegram-уведомления'], 'bell']] },
   { sec: ['Workspace', 'Ish maydoni', 'Рабочее пространство'], items: [['roi', ['ROI calculator', 'ROI hisob-kitobi', 'Расчёт ROI'], 'calculator'], ['settings', ['Settings', 'Sozlamalar', 'Настройки'], 'settings']] }
 ];
 const TECH_PAGES = ['pipelines', 'lakehouse', 'sql', 'catalog', 'quality', 'governance'];
 const isExec = () => S.mode === 'exec';
 /* In MVP mode the company, user and business pages stay the same in both modes;
    Expert mode only adds the technical tools on top. */
-const BIZ_PAGES = ['overview', 'dashboards', 'ai', 'alerts'];
+const BIZ_PAGES = ['overview', 'dashboards', 'debts', 'ai', 'alerts'];
 const biz = () => isExec() || MVP;
-const bizPage = id => (isExec() || (MVP && BIZ_PAGES.includes(id))) && G.XP[id];
+const bizPage = id => (isExec() || (MVP && BIZ_PAGES.includes(id))) && pageOn(id) && G.XP[id];
 const pageTitle = (id, page) => bizPage(id) ? T(G.XP[id].title) : page.title;
 const lbl = x => Array.isArray(x) ? T(x) : x;
 function modeSwitch() {
@@ -58,7 +60,7 @@ function renderSidebar() {
   const ws = curWS();
   $('#sidebar').innerHTML = `
   <div class="sb-head"><a class="brand" href="#/overview" aria-label="YADROO Data — Overview">${logoMark(28)}<span class="brand-word" data-noi18n>YADROO<span>DATA</span></span></a></div>
-  <nav class="sb-nav">${(isExec() ? NAV_EXEC : NAV).map(g => `${g.sec ? `<div class="sb-sec">${lbl(g.sec)}</div>` : ''}${g.items.map(([id, label, icon]) => (bizPage(id) ? [id, G.XP[id].title, icon] : [id, label, icon])).map(([id, label, icon]) => `<a class="nav-item ${S.route === id ? 'active' : ''}" href="#/${id}" data-nav="${id}" data-tip="${lbl(label)}">${ic(icon)}<span>${lbl(label)}</span>${navExtra(id)}</a>`).join('')}`).join('')}</nav>
+  <nav class="sb-nav">${(isExec() ? NAV_EXEC : NAV).map(g => `${g.sec ? `<div class="sb-sec">${lbl(g.sec)}</div>` : ''}${g.items.filter(([id]) => id !== 'debts' || bizPage(id)).map(([id, label, icon]) => (bizPage(id) ? [id, G.XP[id].title, icon] : [id, label, icon])).map(([id, label, icon]) => `<a class="nav-item ${S.route === id ? 'active' : ''}" href="#/${id}" data-nav="${id}" data-tip="${lbl(label)}">${ic(icon)}<span>${lbl(label)}</span>${navExtra(id)}</a>`).join('')}`).join('')}</nav>
   <div class="sb-foot">
     ${modeSwitch()}
     ${isExec() ? '' : `<div class="plan-card"><div class="pc-top"><b>Enterprise plan</b><span>${ws.env}</span></div><div class="pc-bar"><i style="width:68%"></i></div><div class="pc-sub"><span>Compute 68% used</span><span>86/120 seats</span></div></div>`}
@@ -103,7 +105,7 @@ function route() {
   let h = location.hash.replace(/^#\/?/, '');
   try { h = decodeURIComponent(h); } catch (e) { /* keep raw */ }
   const [id0, ...params] = (h || 'overview').split('/');
-  const id = (PAGES[id0] || (isExec() && G.XP[id0])) ? id0 : 'overview';
+  const id = (PAGES[id0] || bizPage(id0)) ? id0 : 'overview';
   S.route = id; S.params = params;
   closePop(); closeDrawer(); hideTip(); if (!S.keepModal) closeModal(true);
   const v = $('#view'); const page = bizPage(id) || PAGES[id];

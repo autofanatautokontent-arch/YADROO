@@ -1,6 +1,6 @@
 import { esc } from '../../core/utils.js';
 import { S } from '../../core/state.js';
-import { T, dec, money, nnum, pctf, unitName } from '../../data/industry-packs.js';
+import { PILOT_IDS, T, dec, money, nnum, pctf, unitName } from '../../data/industry-packs.js';
 import { QSR } from '../../data/qsr-nova-kitchen.js';
 import { FMCG } from '../../data/fmcg-nova-foods.js';
 import { IND, RETAIL } from '../../data/retail-nova-retail.js';
@@ -128,7 +128,7 @@ const YASA = {
     why: [['Faster replies to leads: +1 pp conversion ≈ +6 contracts a month', 'Soʻrovlarga tez javob: konversiya +1 pp ≈ oyiga +6 ta shartnoma', 'Быстрые ответы на заявки: +1 п.п. конверсии ≈ +6 договоров в месяц'], ['Manager discipline: HR bot and CRM on one screen', 'Menejerlar intizomi: HR bot va CRM bitta ekranda', 'Дисциплина менеджеров: HR-бот и CRM на одном экране'], ['Fewer late deliveries → more repeat purchases and referrals', 'Kechikkan yetkazishlar kamayadi → qayta xarid va tavsiya koʻpayadi', 'Меньше опозданий доставки → больше повторных покупок и рекомендаций'], ['Owner and managers stop building reports by hand', 'Rahbar va menejerlar hisobotni qoʻlda tayyorlamaydi', 'Руководитель и менеджеры не собирают отчёты вручную']] }
 };
 IND.yasa = YASA;
-if (!IND[S.industry] && S.industry !== 'dunyo') S.industry = 'yasa';
+if (!IND[S.industry] && !PILOT_IDS.includes(S.industry)) S.industry = 'yasa';
 
 /* ROI defaults for the demo industries */
 QSR.roi = { rev: 14600, margin: 68.2, grow: 2, save: 1, hours: 60, rate: 80, price: 12, why: [['Food cost control: −1 pp food cost', 'Food cost nazorati: food cost −1 pp', 'Контроль фудкоста: −1 п.п.'], ['Menu engineering: promote stars, fix weak items', 'Menyu tahlili: yulduzlarni targʻib qilish, kuchsizlarini tuzatish', 'Инженерия меню: продвигать звёзды, исправлять слабые позиции'], ['Delivery margin by aggregator', 'Agregatorlar boʻyicha yetkazish marjasi', 'Маржа доставки по агрегаторам']] };

@@ -10,7 +10,7 @@ import { S } from '../core/state.js';
 /* Workspace to open: ?ws=<id> or #<id> in the link (#dunyo works in the claude.ai
    artifact viewer, which drops query strings), else the build's default (VITE_WS, used for a
    client's own demo link), else the last one chosen, else Yasa Home. */
-const PILOT_IDS = ['yasa', 'dunyo'];
+const PILOT_IDS = ['yasa', 'dunyo', 'vintex'];
 const WS_HASH = typeof location === 'undefined' ? null : (location.hash.match(/^#([a-z]+)$/) || [])[1];
 const WS_URL = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('ws') || (PILOT_IDS.includes(WS_HASH) ? WS_HASH : null);
 const WS_FORCE = WS_URL || import.meta.env.VITE_WS || null;

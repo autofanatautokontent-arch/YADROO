@@ -15,7 +15,7 @@ import { mv } from '../../core/mvp.js';
    Pages render trilingual content directly (T([en, uz, ru])) inside
    [data-noi18n] roots, so the dictionary translator does not touch them.
    ========================================================================== */
-const X = { unread: 3, msgs: {}, busy: false, rep: { per: 'm', unit: 'all' }, tg: { time: '09:00', days: 'all', items: { sales: 1, plan: 1, rank: 1, alerts: 1, ai: 1 }, extra: [] }, users: null };
+const X = { unread: 3, msgs: {}, busy: false, rep: { per: 'm', unit: 'all' }, tg: { time: '08:00', days: 'all', items: { sales: 1, plan: 1, rank: 1, alerts: 1, ai: 1 }, extra: [] }, users: null };
 const PERF = { m: 1, pm: 0.95, q: 2.92 };
 const fmtBy = u => u === 'money' ? (v => money(v)) : u === 'pct' ? (v => pctf(v)) : (v => nnum(v));
 const axisBy = u => u === 'money' ? moneyAxis : u === 'pct' ? (v => dec(v, 0) + '%') : (v => fmt.compact(v, 0));
@@ -28,7 +28,7 @@ const meName = () => (biz() && P().user) ? T(P().user.name) : S.user.name;
 const meInit = () => (biz() && P().user) ? P().user.initials : S.user.initials;
 function applyBrand() { const b = isExec() && P().brand; if (b) document.documentElement.dataset.brand = b; else delete document.documentElement.dataset.brand; }
 const sysChips = s => s ? `<span class="ins-sys">${ic('link')}${s.map(esc).join(' + ')}</span>` : '';
-const pilotStrip = p => p.pilot ? `<div class="pilot-strip"><span class="ps-l">${ic('link')}${T(['Connected systems', 'Ulangan tizimlar', 'Подключённые системы'])}</span>${p.connectors.filter(c => c[2] === 'ok').map(c => `<span class="ps-sys"><span class="sd ok"></span>${esc(c[0])}</span>`).join('')}<span class="ps-note">${ic('info')}${mv(T(['Read-only connection · updated every 15 min', 'Faqat oʻqish rejimida · har 15 daqiqada yangilanadi', 'Только чтение · обновление каждые 15 мин']), '') || T(['Sample numbers — real ones appear once the systems are connected', 'Namuna raqamlar — tizimlar ulangach haqiqiy raqamlar chiqadi', 'Примерные цифры — реальные появятся после подключения систем'])}</span></div>` : '';
+const pilotStrip = p => p.pilot ? `<div class="pilot-strip"><span class="ps-l">${ic('link')}${T(p.sample ? ['Systems to connect', 'Ulanadigan tizimlar', 'Подключаемые системы'] : ['Connected systems', 'Ulangan tizimlar', 'Подключённые системы'])}</span>${p.connectors.filter(c => c[2] === 'ok').map(c => `<span class="ps-sys"><span class="sd ${p.sample ? '' : 'ok'}"></span>${esc(c[0])}</span>`).join('')}<span class="ps-note">${ic('info')}${!p.sample && mv(T(['Read-only connection · updated every 15 min', 'Faqat oʻqish rejimida · har 15 daqiqada yangilanadi', 'Только чтение · обновление каждые 15 мин']), '') || T(['Sample numbers — real ones appear once the systems are connected', 'Namuna raqamlar — tizimlar ulangach haqiqiy raqamlar chiqadi', 'Примерные цифры — реальные появятся после подключения систем'])}</span></div>` : '';
 const kval = k => (k.scale ? k.val * roleF() : k.val), kprev = k => (k.scale ? k.prev * roleF() : k.prev);
 const kfmt = (k, v) => k.type === 'money' ? money(v) : k.type === 'pct' ? pctf(v) : nnum(v);
 const TONE = { high: 'b-neg', med: 'b-warn', low: 'b-blue', opp: 'b-pos' };

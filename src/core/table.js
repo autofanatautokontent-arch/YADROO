@@ -41,10 +41,17 @@ A.tblPage = el => { const t = TBL[el.dataset.t]; t.page = +el.dataset.p; refresh
 function emptyState(icon, title, text, action = '') {
   return `<div class="empty"><div class="e-ic">${ic(icon)}</div><h4>${title}</h4><p>${text}</p>${action}</div>`;
 }
-function downloadFile(name, content, type = 'text/csv') {
-  const blob = new Blob([content], { type }); const url = URL.createObjectURL(blob);
+/** Saves a file. Inside the claude.ai viewer a plain link download is blocked, so its
+    `downloads` capability is used there. Resolves to true only when the file was handed over. */
+async function downloadFile(name, content, type = 'text/csv') {
+  const blob = new Blob([content], { type });
+  if (window.claude && window.claude.use) {
+    try { const d = await window.claude.use('downloads'); if (!d) return false; await d.save({ filename: name, data: blob }); return true; } catch (e) { return false; }
+  }
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return true;
 }
 function toCSV(cols, rows) {
   const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
